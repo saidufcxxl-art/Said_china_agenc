@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Said China Agency — HSK 1</title>
+<style>
+:root{--bg:#070b14;--cd:rgba(13,20,36,.82);--ac:#F5B942;--bt:#C62828;--tx:#fff;--sb:#AAB4C3;--gr:#22C55E;--rd:#EF4444;--bd:rgba(245,185,66,.55)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:#03060d;color:var(--tx);min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;background:var(--bg);padding:16px 15px 70px;min-height:100vh;position:relative;overflow-x:hidden}
+.ls{position:absolute;top:14px;right:15px;background:rgba(13,20,36,.85);border:1px solid var(--ac);color:var(--ac);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800;cursor:pointer;z-index:40;backdrop-filter:blur(6px)}
+
+/* ЭКРАН ВХОДА */
+.lscr{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:96vh;text-align:center;margin:-16px -15px -70px;padding:28px 22px;overflow:hidden;background:#081024}
+.bg-svg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.lscr .in{position:relative;z-index:2}
+.llg{width:92px;height:92px;margin:0 auto 18px;border-radius:24px;background:linear-gradient(145deg,#FFD66B,#D98A1C);display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#101827;box-shadow:0 0 40px rgba(245,185,66,.75)}
+.lw{font-size:30px;font-weight:900;margin-bottom:6px;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.lb{font-size:16px;font-weight:800;color:var(--ac);margin-bottom:16px;display:flex;align-items:center;justify-content:center;gap:10px;text-shadow:0 1px 6px #000}
+.lb:before,.lb:after{content:'';width:48px;height:1px;background:var(--ac);opacity:.8}
+.lsu{font-size:13px;color:#eef2f7;margin-bottom:28px;text-shadow:0 1px 6px #000}
+.lbt{background:rgba(9,15,29,.78);border:1.5px solid var(--ac);border-radius:16px;padding:15px 20px;margin-bottom:14px;font-size:18px;font-weight:800;color:#fff;cursor:pointer;display:flex;align-items:center;gap:12px;backdrop-filter:blur(8px);box-shadow:0 0 22px rgba(245,185,66,.28)}
+.lbt .arr{margin-left:auto;color:var(--ac);font-size:22px;font-weight:400}
+.lbt .flg{font-size:22px}
+.lbt:active{transform:scale(.97);background:rgba(25,35,55,.92)}
+
+/* ГЛАВНАЯ */
+#homeScreen{position:relative;overflow:hidden;margin:-16px -15px -70px;padding:16px 15px 70px;min-height:100vh;background:#070d19}
+#homeScreen .in{position:relative;z-index:2}
+.pb{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px;margin-top:18px;margin-bottom:12px;border:1px solid rgba(245,185,66,.55);background:rgba(11,18,34,.72);backdrop-filter:blur(10px);display:flex;align-items:center;gap:12px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.aw{position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--ac);background:#0B1220;flex-shrink:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 0 14px rgba(245,185,66,.5)}
+.aw img{width:100%;height:100%;object-fit:cover}
+.flag-badge{position:absolute;bottom:-1px;right:-1px;width:20px;height:20px;border-radius:50%;background:#C62828;display:flex;align-items:center;justify-content:center;font-size:11px;border:2px solid #0B1220;z-index:2}
+.ib{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);padding:5px 12px;border-radius:9px}
+.hd{text-align:center;margin-bottom:8px}
+.at{font-size:28px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.gt{font-size:17px;color:var(--ac);margin-top:4px;font-weight:800;text-shadow:0 1px 6px #000}
+.divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 12px;color:var(--ac);font-size:20px}
+.divider:before,.divider:after{content:'';flex:1;max-width:105px;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+
+.pc{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;margin-bottom:14px;backdrop-filter:blur(10px)}
+.pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:15px;font-weight:800}
+.pp{color:var(--ac);font-size:24px;font-weight:900}
+.pbb{width:100%;height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.pbf{height:100%;background:linear-gradient(90deg,#F5B942,#FFD36E);border-radius:99px;transition:width .4s}
+.ps{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#dbe4f0}
+.ps b{color:#fff}
+
+.qg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.qb{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer;backdrop-filter:blur(8px)}
+.qb:active{transform:scale(.97);border-color:var(--ac)}
+.qi{font-size:28px;margin-bottom:6px}
+.ql{font-size:12px;font-weight:800}
+
+.ahc{background:var(--cd);border:1px solid var(--ac);border-radius:18px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px);box-shadow:0 0 16px rgba(245,185,66,.16)}
+.aht{font-size:14px;font-weight:900;color:var(--ac)}
+.ahs{font-size:12px;color:#dbe4f0;margin:4px 0 12px}
+.alg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.alb{background:rgba(7,12,24,.82);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:8px 4px;text-align:center;cursor:pointer;font-size:14px;font-weight:900;color:#fff}
+.alb span{display:block;font-size:11px;color:var(--ac);font-weight:700;margin-top:3px}
+.alb:active{border-color:var(--ac);transform:scale(.95)}
+
+.lhc{background:var(--cd);border:1px solid var(--ac);border-radius:18px;padding:14px;margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;backdrop-filter:blur(10px);box-shadow:0 0 16px rgba(245,185,66,.16)}
+.lht{font-size:14px;font-weight:900;color:var(--ac)}
+.lhs{font-size:12px;color:#dbe4f0;margin-top:4px}
+.lhg{background:var(--bt);color:#fff;border:none;border-radius:12px;padding:12px 16px;font-size:13px;font-weight:900;white-space:nowrap;box-shadow:0 4px 12px rgba(198,40,40,.45)}
+
+/* ОБЩИЕ ЭКРАНЫ */
+.pg{position:relative;z-index:2}
+.st{font-size:16px;font-weight:800;color:var(--ac);margin:14px 0 10px}
+.tr{display:flex;align-items:center;justify-content:space-between;background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:13px;padding:11px 14px;margin-bottom:12px;font-size:13px;font-weight:700}
+.sw{position:relative;width:44px;height:24px;background:#0B1220;border-radius:99px;cursor:pointer;border:1px solid rgba(255,255,255,.2)}
+.sw.on{background:var(--ac)}
+.sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on::after{left:22px}
+.lc{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:13px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.lc:active{transform:scale(.98);border-color:var(--ac)}
+.ll{display:flex;align-items:center;gap:11px}
+.lib{width:42px;height:42px;border-radius:11px;background:#0B1220;border:1px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:var(--ac);flex-shrink:0}
+.lib.dn{background:rgba(34,197,94,.15);border-color:var(--gr);color:var(--gr)}
+.lit{font-size:13px;font-weight:800;line-height:1.25}
+.lis{font-size:11px;color:var(--sb);margin-top:3px;display:flex;align-items:center;gap:5px}
+.sbd{font-size:10px;padding:2px 6px;border-radius:99px;font-weight:700}
+.sd{background:rgba(34,197,94,.18);color:#4ADE80}
+.sn{background:rgba(170,180,195,.15);color:var(--sb)}
+.lgo{background:var(--bt);color:#fff;border:none;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.bb{background:var(--cd);color:#fff;border:1px solid rgba(255,255,255,.16);padding:8px 13px;border-radius:10px;cursor:pointer;margin-bottom:12px;font-size:12px;font-weight:800}
+.dt{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.dtb{background:var(--cd);border:1px solid rgba(255,255,255,.16);color:var(--sb);padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.dtb.act{background:var(--ac);color:#101827;border-color:var(--ac)}
+.db{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:14px;margin-bottom:12px}
+.dbt{font-size:13px;color:var(--ac);margin-bottom:10px;font-weight:800}
+.ln{margin-bottom:13px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ln:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.wh{color:var(--ac);font-weight:800;font-size:12px;margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.sbk{background:#0B1220;border:1px solid rgba(255,255,255,.16);color:var(--ac);border-radius:8px;padding:3px 8px;font-size:12px;cursor:pointer}
+.rl{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 4px;margin:4px 0 5px}
+.sg{display:inline-flex;flex-direction:column;align-items:center;line-height:1.12}
+.sg .py{font-size:11px;color:var(--ac);font-weight:500;margin-bottom:2px;white-space:nowrap;opacity:.95}
+.sg .hz{font-size:20px;font-weight:700;color:#fff}
+.tl{font-size:13px;color:#d5dde8;margin-top:4px;line-height:1.45}
+.mb{width:100%;background:var(--bt);color:#fff;border:none;border-radius:13px;padding:14px;font-size:14px;font-weight:800;cursor:pointer;margin-top:8px}
+.qq{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:16px;text-align:center;margin-bottom:14px}
+.qqh{font-size:24px;font-weight:800;margin-bottom:5px;line-height:1.35}
+.qqp{font-size:14px;color:var(--ac)}
+.qo{background:var(--cd);border:2px solid rgba(255,255,255,.16);border-radius:12px;padding:13px;margin-bottom:9px;font-size:15px;font-weight:700;color:#fff;cursor:pointer;text-align:center}
+.qo.cr{background:rgba(34,197,94,.2);border-color:var(--gr);color:#86EFAC}
+.qo.wr{background:rgba(239,68,68,.2);border-color:var(--rd);color:#FCA5A5}
+.qr{background:var(--cd);border:1px solid var(--ac);border-radius:16px;padding:22px 16px;text-align:center;margin-top:10px}
+.qrs{font-size:42px;font-weight:900;color:var(--ac);margin:8px 0}
+.sx{width:100%;background:var(--cd);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
+.wi{background:var(--cd);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px 12px;margin-bottom:9px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+.wr{display:inline-flex;flex-direction:column;align-items:center;min-width:64px}
+.wr .py{font-size:11px;color:var(--ac);margin-bottom:2px;text-align:center}
+.wr .hz{font-size:19px;font-weight:800}
+.wm{flex:1}
+.wt{font-size:13px;color:#dbe4f0;font-weight:600}
+.wl{font-size:10px;color:var(--sb);margin-top:2px}
+
+/* УЧЁБА В КИТАЕ (чёрно-золотой дизайн с драконом) */
+#studyScreen{position:relative;overflow:hidden;margin:-16px -15px -70px;padding:16px 14px 70px;min-height:100vh;background:#030509}
+#studyScreen .in{position:relative;z-index:2}
+.sca-head{display:flex;align-items:center;gap:12px;margin:14px 0 10px}
+.sca-logo{width:58px;height:58px;border-radius:50%;border:2px solid var(--ac);background:#070b14;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ac);font-weight:900;line-height:1;box-shadow:0 0 14px rgba(245,185,66,.3)}
+.sca-logo b{font-size:20px}
+.sca-logo span{font-size:7px;letter-spacing:1px;margin-top:2px}
+.sca-name{font-size:18px;font-weight:900;display:flex;align-items:center;gap:6px}
+.verif{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#2b7fff;color:#fff;font-size:11px;font-weight:900}
+.sca-sub{font-size:12px;color:var(--ac);font-weight:800;margin-top:2px}
+.study-desc{font-size:13px;color:#e6ecf5;line-height:1.5;margin:8px 0 14px}
+.gold-line{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ac);font-size:15px;font-weight:900;margin:12px 0 10px}
+.gold-line:before,.gold-line:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.svc-item{display:flex;align-items:center;gap:12px;background:rgba(8,12,20,.82);border:1px solid rgba(245,185,66,.65);border-radius:14px;padding:11px 12px;margin-bottom:9px;box-shadow:0 0 10px rgba(245,185,66,.12)}
+.svc-ico{width:38px;height:38px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--ac)}
+.svc-txt{font-size:12.5px;line-height:1.35;color:#f2f5f9}
+.svc-txt b{color:var(--ac)}
+.contacts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;text-align:center}
+.c-col{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:#fff}
+.c-ico{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ac);background:rgba(13,20,36,.85);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--ac);margin-bottom:6px;box-shadow:0 0 12px rgba(245,185,66,.25)}
+.c-lbl{font-size:10px;color:#dbe4f0;font-weight:700;line-height:1.2}
+.c-val{font-size:9.5px;color:var(--ac);font-weight:800;margin-top:2px;line-height:1.2;word-break:break-word}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+<button id="langSwitchBtn" class="ls hidden" onclick="openLangScreen()">🌐 TJ</button>
+
+<!-- ЭКРАН ВХОДА -->
+<div id="langScreen" class="lscr">
+<svg class="bg-svg" viewBox="0 0 900 1700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#08122e"/><stop offset="45%" stop-color="#3a2555"/><stop offset="75%" stop-color="#d96b43"/><stop offset="100%" stop-color="#f7b267"/></linearGradient>
+<linearGradient id="water1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f59e6c" stop-opacity=".7"/><stop offset="35%" stop-color="#1b2748"/><stop offset="100%" stop-color="#050a18"/></linearGradient>
+<linearGradient id="goldw" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8a5a12"/><stop offset="50%" stop-color="#FFD66B"/><stop offset="100%" stop-color="#8a5a12"/></linearGradient>
+<radialGradient id="pearlGlow"><stop offset="0%" stop-color="#ff8ae2"/><stop offset="60%" stop-color="#b43bd6"/><stop offset="100%" stop-color="#4a1570"/></radialGradient>
+</defs>
+<rect width="900" height="1700" fill="url(#sky1)"/>
+<!-- Облака -->
+<ellipse cx="500" cy="420" rx="260" ry="35" fill="#ff9878" opacity=".28"/>
+<ellipse cx="680" cy="520" rx="220" ry="30" fill="#ffb485" opacity=".3"/>
+<!-- Сакура сверху слева -->
+<g stroke="#1a0e18" stroke-width="6" fill="none"><path d="M-20,40 Q140,120 260,90 M40,70 Q130,180 210,240 M150,95 Q220,60 290,110 M-10,220 Q90,260 160,330"/></g>
+<g fill="#ff5d9e">
+<circle cx="40" cy="45" r="18"/><circle cx="85" cy="70" r="22"/><circle cx="140" cy="85" r="20"/><circle cx="195" cy="95" r="18"/><circle cx="240" cy="75" r="16"/>
+<circle cx="60" cy="120" r="20"/><circle cx="115" cy="140" r="22"/><circle cx="165" cy="155" r="18"/><circle cx="210" cy="125" r="17"/><circle cx="270" cy="110" r="15"/>
+<circle cx="30" cy="200" r="17"/><circle cx="90" cy="230" r="20"/><circle cx="145" cy="270" r="18"/><circle cx="190" cy="235" r="15"/>
+</g>
+<g fill="#ffb8d4"><circle cx="70" cy="55" r="8"/><circle cx="125" cy="105" r="9"/><circle cx="180" cy="110" r="8"/><circle cx="100" cy="160" r="9"/><circle cx="220" cy="150" r="8"/><circle cx="65" cy="235" r="8"/></g>
+<!-- Шанхай справа -->
+<g fill="#0d1b2e">
+<rect x="520" y="540" width="55" height="380"/><rect x="590" y="460" width="60" height="460"/><rect x="665" y="500" width="50" height="420"/><rect x="730" y="420" width="65" height="500"/><rect x="810" y="380" width="80" height="540"/>
+<rect x="470" y="620" width="45" height="300"/>
+<path d="M700,470 L735,260 L770,470 Z" fill="#12243d"/>
+</g>
+<!-- Окна -->
+<g fill="#ffd98a" opacity=".8">
+<rect x="605" y="490" width="10" height="8"/><rect x="625" y="490" width="10" height="8"/><rect x="605" y="520" width="10" height="8"/><rect x="625" y="520" width="10" height="8"/>
+<rect x="750" y="450" width="12" height="8"/><rect x="775" y="450" width="12" height="8"/><rect x="750" y="485" width="12" height="8"/><rect x="775" y="485" width="12" height="8"/>
+<rect x="830" y="420" width="14" height="10"/><rect x="855" y="420" width="14" height="10"/><rect x="830" y="460" width="14" height="10"/><rect x="855" y="460" width="14" height="10"/>
+</g>
+<!-- Жемчужная башня -->
+<g>
+<line x1="735" y1="180" x2="735" y2="920" stroke="#ff9be8" stroke-width="9"/>
+<line x1="735" y1="180" x2="735" y2="920" stroke="#5a1d7a" stroke-width="4"/>
+<circle cx="735" cy="720" r="44" fill="url(#pearlGlow)"/>
+<circle cx="735" cy="520" r="38" fill="url(#pearlGlow)"/>
+<circle cx="735" cy="360" r="26" fill="url(#pearlGlow)"/>
+<circle cx="735" cy="720" r="12" fill="#fff" opacity=".5"/><circle cx="735" cy="520" r="10" fill="#fff" opacity=".5"/>
+</g>
+<!-- Пагода слева -->
+<g>
+<path d="M-20,460 L230,460 L180,510 L30,510 Z" fill="#161d2b" stroke="#c98a2e" stroke-width="3"/>
+<path d="M0,510 L210,510 L170,560 L40,560 Z" fill="#1b1c26" stroke="#e5a542" stroke-width="3"/>
+<path d="M20,560 L190,560 L155,610 L55,610 Z" fill="#161d2b" stroke="#c98a2e" stroke-width="3"/>
+<rect x="55" y="610" width="100" height="170" fill="#1c1512"/>
+<rect x="62" y="640" width="86" height="90" fill="#ff9d2e" opacity=".85"/>
+<line x1="105" y1="610" x2="105" y2="780" stroke="#2b1207" stroke-width="6"/>
+<circle cx="18" cy="575" r="16" fill="#ff3b1f"/><circle cx="205" cy="540" r="14" fill="#ff3b1f"/><circle cx="165" cy="595" r="12" fill="#ff552e"/>
+<circle cx="18" cy="575" r="8" fill="#ffd66b"/><circle cx="205" cy="540" r="7" fill="#ffd66b"/>
+</g>
+<!-- Вода -->
+<rect x="0" y="920" width="900" height="780" fill="url(#water1)"/>
+<!-- Отражения -->
+<g opacity=".45">
+<rect x="725" y="950" width="20" height="320" fill="#ff7be0"/>
+<rect x="75" y="940" width="60" height="160" fill="#ff9d2e"/>
+<g fill="#ffd98a"><rect x="590" y="960" width="8" height="120"/><rect x="745" y="980" width="10" height="150"/><rect x="835" y="960" width="10" height="110"/></g>
+</g>
+<!-- Горы/берег слева внизу -->
+<path d="M0,1260 Q140,1160 280,1240 Q400,1310 480,1380 L480,1700 L0,1700 Z" fill="#091120"/>
+<g fill="#f7d288" opacity=".8"><circle cx="70" cy="1310" r="3"/><circle cx="115" cy="1290" r="2.5"/><circle cx="160" cy="1320" r="3"/><circle cx="210" cy="1305" r="2.5"/><circle cx="255" cy="1335" r="3"/></g>
+<!-- Корабль справа внизу -->
+<g transform="translate(570,1250)">
+<path d="M20,140 L270,140 L245,190 L45,190 Z" fill="#1b120d" stroke="#b97a2a" stroke-width="3"/>
+<path d="M90,140 L90,10 L165,65 L165,140 Z" fill="#c62828" stroke="#4a0d0d" stroke-width="2"/>
+<path d="M180,140 L180,30 L240,85 L240,140 Z" fill="#e53935" stroke="#4a0d0d" stroke-width="2"/>
+<line x1="90" y1="10" x2="90" y2="140" stroke="#2b1b10" stroke-width="4"/>
+<line x1="180" y1="30" x2="180" y2="140" stroke="#2b1b10" stroke-width="4"/>
+<g fill="#ffd66b"><circle cx="60" cy="165" r="4"/><circle cx="95" cy="165" r="4"/><circle cx="130" cy="165" r="4"/><circle cx="165" cy="165" r="4"/><circle cx="200" cy="165" r="4"/><circle cx="235" cy="165" r="4"/></g>
+<path d="M30,195 Q150,210 260,195" stroke="#ff6f3c" stroke-width="3" fill="none" opacity=".6"/>
+</g>
+<!-- Золотые волны внизу -->
+<path d="M0,1580 Q220,1500 450,1575 T900,1540 L900,1700 L0,1700 Z" fill="#060b16"/>
+<path d="M0,1620 Q240,1550 480,1615 T900,1585" stroke="url(#goldw)" stroke-width="8" fill="none"/>
+<path d="M0,1655 Q260,1595 520,1645 T900,1620" stroke="url(#goldw)" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M0,1685 Q280,1635 560,1670 T900,1650" stroke="url(#goldw)" stroke-width="3" fill="none" opacity=".6"/>
+</svg>
+<div class="in">
+<div class="llg">中</div>
+<div class="lw" id="langWelcome">Хуш омадед!</div>
+<div class="lb">Said China Agency</div>
+<div class="lsu" id="langSub">Забонро интихоб кунед · Выберите язык · Select language</div>
+<div class="lbt" onclick="selectLang('tj')"><span class="flg">🇹🇯</span> Тоҷикӣ <span class="arr">›</span></div>
+<div class="lbt" onclick="selectLang('ru')"><span class="flg">🇷🇺</span> Русский <span class="arr">›</span></div>
+<div class="lbt" onclick="selectLang('en')"><span class="flg">🇬🇧</span> English <span class="arr">›</span></div>
+</div>
+</div>
+
+<!-- ГЛАВНАЯ -->
+<div id="homeScreen" class="hidden">
+<svg class="bg-svg" viewBox="0 0 900 1700" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#16233d"/><stop offset="35%" stop-color="#5c3d4e"/><stop offset="62%" stop-color="#e88a4d"/><stop offset="100%" stop-color="#f7c57d"/></linearGradient>
+<linearGradient id="mtn" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243754"/><stop offset="100%" stop-color="#0a1324"/></linearGradient>
+<linearGradient id="wallg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f1c27d"/><stop offset="100%" stop-color="#8f5a24"/></linearGradient>
+</defs>
+<rect width="900" height="1700" fill="url(#sky2)"/>
+<!-- Солнце -->
+<circle cx="470" cy="480" r="65" fill="#ffe3a1" opacity=".85"/>
+<circle cx="470" cy="480" r="110" fill="#ffb65c" opacity=".25"/>
+<!-- Горы -->
+<path d="M0,720 L180,520 L340,680 L510,430 L690,640 L900,470 L900,1100 L0,1100 Z" fill="url(#mtn)"/>
+<path d="M0,820 L220,610 L420,780 L640,560 L900,740 L900,1200 L0,1200 Z" fill="#13203a"/>
+<!-- Туман -->
+<ellipse cx="450" cy="760" rx="460" ry="55" fill="#dfe7f5" opacity=".35"/>
+<ellipse cx="260" cy="850" rx="300" ry="45" fill="#dfe7f5" opacity=".22"/>
+<!-- Великая стена справа -->
+<g>
+<path d="M420,720 Q560,600 720,520 T920,450 L920,560 Q760,610 620,720 T420,860 Z" fill="url(#wallg)" stroke="#5c3714" stroke-width="3"/>
+<path d="M520,650 L620,590 L700,590 L600,660 Z" fill="#e8b56e"/>
+<rect x="660" y="360" width="115" height="110" fill="#d9a258" stroke="#5c3714" stroke-width="4"/>
+<path d="M650,360 L775,360 L760,330 L665,330 Z" fill="#8f5a24"/>
+<g fill="#3a220c"><rect x="682" y="390" width="16" height="26"/><rect x="718" y="390" width="16" height="26"/><rect x="746" y="390" width="16" height="26"/></g>
+</g>
+<!-- Сакура сверху слева -->
+<g stroke="#1a0e18" stroke-width="6" fill="none"><path d="M-20,30 Q130,100 250,75 M30,60 Q120,170 190,220 M140,80 Q210,55 280,100"/></g>
+<g fill="#ff5d9e">
+<circle cx="40" cy="40" r="17"/><circle cx="85" cy="62" r="20"/><circle cx="135" cy="78" r="18"/><circle cx="185" cy="85" r="17"/><circle cx="230" cy="70" r="15"/>
+<circle cx="55" cy="110" r="18"/><circle cx="105" cy="130" r="20"/><circle cx="150" cy="145" r="16"/><circle cx="195" cy="115" r="15"/>
+</g>
+<!-- Пагода слева -->
+<g>
+<path d="M-20,430 L215,430 L170,475 L25,475 Z" fill="#231a15" stroke="#e5a542" stroke-width="3"/>
+<path d="M0,475 L195,475 L160,520 L35,520 Z" fill="#1c1512" stroke="#d49532" stroke-width="3"/>
+<rect x="48" y="520" width="98" height="150" fill="#2a1c14"/>
+<rect x="58" y="545" width="78" height="80" fill="#ff9d2e" opacity=".85"/>
+<circle cx="12" cy="525" r="15" fill="#ff3b1f"/><circle cx="190" cy="505" r="13" fill="#ff3b1f"/>
+<circle cx="12" cy="525" r="7" fill="#ffd66b"/><circle cx="190" cy="505" r="6" fill="#ffd66b"/>
+</g>
+<!-- Нижняя часть: озеро, пагода, фонари -->
+<rect x="0" y="1180" width="900" height="520" fill="#0b1528"/>
+<g opacity=".55">
+<ellipse cx="620" cy="1240" rx="190" ry="30" fill="#ffb661"/>
+<rect x="600" y="1270" width="40" height="190" fill="#ffb661"/>
+</g>
+<g transform="translate(540,1110)">
+<path d="M10,70 L130,70 L110,100 L30,100 Z" fill="#161b26" stroke="#c98a2e" stroke-width="2"/>
+<path d="M25,100 L115,100 L95,130 L45,130 Z" fill="#161b26" stroke="#c98a2e" stroke-width="2"/>
+<rect x="45" y="130" width="50" height="60" fill="#1f1712"/>
+<rect x="52" y="140" width="36" height="32" fill="#ff9d2e"/>
+</g>
+<g fill="#ff3b1f"><ellipse cx="740" cy="1180" rx="16" ry="20"/><ellipse cx="810" cy="1210" rx="14" ry="18"/></g>
+<g fill="#ffd66b"><ellipse cx="740" cy="1180" rx="6" ry="9"/><ellipse cx="810" cy="1210" rx="5" ry="8"/></g>
+<g fill="#ff5d9e">
+<circle cx="50" cy="1300" r="16"/><circle cx="90" cy="1325" r="19"/><circle cx="135" cy="1345" r="16"/><circle cx="40" cy="1370" r="15"/>
+</g>
+<path d="M0,1450 Q220,1410 450,1440 T900,1420 L900,1700 L0,1700 Z" fill="#050a14"/>
+</svg>
+<div class="in">
+<div class="pb">
+<label class="aw" for="avatarInput">
+<img id="avatarImg" alt="Said" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23212b3d'/%3E%3Cstop offset='1' stop-color='%230b101a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='200' height='200' fill='url(%23g)'/%3E%3Ccircle cx='168' cy='42' r='22' fill='%23c62828'/%3E%3Ccircle cx='158' cy='34' r='6' fill='%23ffde59'/%3E%3Ccircle cx='145' cy='50' r='3' fill='%23ffde59'/%3E%3Ccircle cx='156' cy='54' r='3' fill='%23ffde59'/%3E%3Cpath d='M30,200 C35,155 70,145 100,145 C130,145 165,155 170,200 Z' fill='%23111822'/%3E%3Cpath d='M75,200 L82,162 L100,175 L118,162 L125,200 Z' fill='%23f2f4f7'/%3E%3Cellipse cx='100' cy='98' rx='34' ry='42' fill='%23d9a17c'/%3E%3Cpath d='M64,82 C62,45 138,45 136,82 C132,66 122,58 100,58 C78,58 68,66 64,82 Z' fill='%23131518'/%3E%3Ccircle cx='86' cy='96' r='3.5' fill='%23111111'/%3E%3Ccircle cx='114' cy='96' r='3.5' fill='%23111111'/%3E%3Cpath d='M86,116 Q100,126 114,116' stroke='%238c3b3b' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<span class="flag-badge">🇨🇳</span>
+</label>
+<input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="chooseAvatar(event)">
+<div style="flex:1">
+<div style="font-size:15px;font-weight:900">Said Saidov</div>
+<div style="font-size:12px;color:var(--ac);font-weight:800">SCA Group · Said China Agency</div>
+<a class="ib" href="https://www.instagram.com/said_china_agency" target="_blank" rel="noopener">📸 @said_china_agency</a>
+</div>
+</div>
+
+<div class="hd">
+<div class="at" id="appTitle">Китайский язык</div>
+<div class="gt" id="greetingText">Привет, ученик! 👋</div>
+<div class="divider">🏯</div>
+</div>
+
+<div class="pc">
+<div class="pt"><span id="progressLabel">Прогресс обучения</span><span class="pp" id="progressPct">0%</span></div>
+<div class="pbb"><div class="pbf" id="progressFill" style="width:0%"></div></div>
+<div class="ps"><span id="completedText">Пройдено уроков: <b>0 / 15</b></span><span>HSK 1</span></div>
+</div>
+
+<div class="qg">
+<div class="qb" onclick="openLessons()"><div class="qi">📖</div><div class="ql" id="qLessons">Уроки</div></div>
+<div class="qb" onclick="openDictionary()"><div class="qi">📘</div><div class="ql" id="qDict">Словарь</div></div>
+<div class="qb" onclick="openStudy()"><div class="qi">🎓</div><div class="ql" id="qStudy">Учёба в Китае</div></div>
+</div>
+
+<div class="ahc">
+<div class="aht" id="lessonAudioTitle">🎧 Аудио-тесты по урокам (15 × 10)</div>
+<div class="ahs" id="lessonAudioSub">Прослушай аудио и выбери правильный вариант на китайском</div>
+<div class="alg" id="lessonAudioGrid"></div>
+</div>
+
+<div class="lhc" onclick="startListeningTest()">
+<div><div class="lht" id="listenHomeTitle">🎧 Общий аудио-тест (50 вопросов)</div><div class="lhs" id="listenHomeSub">Прослушай китайскую фразу и выбери правильный ответ из 4 вариантов</div></div>
+<button class="lhg" id="listenHomeGo">Начать →</button>
+</div>
+</div>
+</div>
+
+<!-- СПИСОК УРОКОВ -->
+<div id="lessonsScreen" class="hidden" style="position:relative;z-index:2">
+<button class="bb" id="lessonsBack" onclick="goHome()">← Назад</button>
+<div class="st" id="lessonsHeader">Уроки HSK 1</div>
+<div class="tr"><span id="pyLabel1">Показывать пиньинь</span><div id="pySw1" class="sw on" onclick="togglePinyin()"></div></div>
+<div id="lessonsList"></div>
+</div>
+
+<!-- УРОК -->
+<div id="lessonScreen" class="hidden" style="position:relative;z-index:2">
+<button class="bb" id="lessonBack" onclick="openLessons()">← Назад к урокам</button>
+<h1 id="lessonHeader" style="font-size:18px;margin-bottom:10px"></h1>
+<div class="tr"><span id="pyLabel2">Показывать пиньинь</span><div id="pySw2" class="sw on" onclick="togglePinyin()"></div></div>
+<div id="dialogueTabs" class="dt"></div>
+<div id="lessonContent"></div>
+<button class="mb" id="startTestBtn" onclick="startTest()">📝 Пройти тест</button>
+</div>
+
+<!-- ТЕСТ -->
+<div id="quizScreen" class="hidden" style="position:relative;z-index:2">
+<button class="bb" id="quizBack" onclick="backToLesson()">← Назад</button>
+<div id="quizContent"></div>
+</div>
+
+<!-- СЛОВАРЬ -->
+<div id="dictScreen" class="hidden" style="position:relative;z-index:2">
+<button class="bb" id="dictBack" onclick="goHome()">← Назад</button>
+<div class="st" id="dictHeader">Словарь китайских слов (300+)</div>
+<input id="searchInput" class="sx" placeholder="Поиск..." oninput="renderDictionary()">
+<div id="dictList"></div>
+</div>
+
+<!-- ТАҲСИЛ ДАР ЧИН (чёрно-золотой с драконом) -->
+<div id="studyScreen" class="hidden">
+<svg class="bg-svg" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7d5314"/><stop offset="45%" stop-color="#F5C453"/><stop offset="100%" stop-color="#8c5c16"/></linearGradient>
+<linearGradient id="goldw2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#5a3b0c"/><stop offset="50%" stop-color="#FFD66B"/><stop offset="100%" stop-color="#5a3b0c"/></linearGradient>
+</defs>
+<rect width="900" height="1600" fill="#030509"/>
+<!-- Дракон справа сверху -->
+<g opacity=".55" fill="none" stroke="url(#goldg)" stroke-width="6" stroke-linecap="round">
+<path d="M640,40 Q740,90 810,50 Q880,10 900,120"/>
+<path d="M690,130 Q790,170 830,240 Q860,300 760,330 Q680,350 690,420"/>
+<path d="M730,90 Q800,130 790,200 Q780,260 710,270"/>
+</g>
+<g fill="url(#goldg)" opacity=".65">
+<circle cx="790" cy="70" r="14"/><circle cx="840" cy="160" r="12"/><circle cx="770" cy="230" r="12"/><circle cx="715" cy="350" r="10"/>
+<path d="M760,40 L810,20 L805,65 Z"/><path d="M830,45 L875,25 L865,75 Z"/>
+</g>
+<!-- Золотые волны внизу -->
+<path d="M0,1440 Q220,1370 450,1445 T900,1410 L900,1600 L0,1600 Z" fill="#060912"/>
+<path d="M0,1485 Q240,1415 480,1480 T900,1450" stroke="url(#goldw2)" stroke-width="9" fill="none"/>
+<path d="M0,1525 Q260,1465 520,1515 T900,1490" stroke="url(#goldw2)" stroke-width="5" fill="none" opacity=".8"/>
+<path d="M0,1560 Q280,1510 560,1545 T900,1520" stroke="url(#goldw2)" stroke-width="3" fill="none" opacity=".6"/>
+</svg>
+<div class="in">
+<button class="bb" id="studyBack" onclick="goHome()">← Назад</button>
+<div class="sca-head">
+<div class="sca-logo"><b>SC</b><span>AGENCY</span></div>
+<div>
+<div class="sca-name">Said Saidov <span class="verif">✓</span></div>
+<div class="sca-sub">Said China Agency Group • SCA Group</div>
+</div>
+</div>
+<div class="study-desc" id="studyDesc"></div>
+<div class="gold-line" id="servicesTitle"></div>
+<div id="servicesList"></div>
+<div class="gold-line" id="contactsTitle"></div>
+<div class="contacts-grid">
+<a class="c-col" href="https://wa.me/992711551199" target="_blank">
+<div class="c-ico">✆</div><div class="c-lbl">WhatsApp</div><div class="c-val">+992 711 551 199</div>
+</a>
+<a class="c-col" href="https://t.me/+992711551199" target="_blank">
+<div class="c-ico">✈</div><div class="c-lbl" id="tgBtnText">Telegram</div><div class="c-val">+992 711 551 199</div>
+</a>
+<a class="c-col" href="tel:+8619062827281">
+<div class="c-ico">☎</div><div class="c-lbl" id="lblPhone">Телефон</div><div class="c-val">+86 190 6282 7281</div>
+</a>
+<a class="c-col" href="https://www.instagram.com/said_china_agency" target="_blank">
+<div class="c-ico">📷</div><div class="c-lbl">Instagram</div><div class="c-val">@said_china_agency</div>
+</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+function loadMedia(){
+const av=localStorage.getItem('said_avatar');
+const img=document.getElementById('avatarImg');
+if(av){img.src=av}
+}
+function chooseAvatar(e){
+const f=e.target.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=()=>{localStorage.setItem('said_avatar',r.result);loadMedia()};
+r.readAsDataURL(f);
+}
+loadMedia();
+
+const ui={
+tj:{langWelcome:"Хуш омадед!",langSub:"Забонро интихоб кунед · Выберите язык · Select language",appTitle:"Забони чинӣ",greeting:"Салом, донишҷӯ! 👋",progressLabel:"Пешрафти омӯзиш",completedText:"Дарсҳои гузашта:",qLessons:"Дарсҳо",qDict:"Луғат",qStudy:"Таҳсил дар Чин",lessonAudioTitle:"🎧 Тестҳои гӯшкунӣ аз рӯи дарсҳо (15 × 10)",lessonAudioSub:"Овозро гӯш кун ва аз 4 ҷавоби чинӣ дурустро интихоб кун",listenTitle:"🎧 Тести умумии гӯшкунӣ (50 савол)",listenSub:"Овози чиниро гӯш кун ва аз 4 ҷавоб дурустро интихоб кун",listenGo:"Оғоз →",lessonsHeader:"Дарсҳои HSK 1",pyToggle:"Нишон додани пинйин",backHome:"← Бозгашт",backLessons:"← Бозгашт ба дарсҳо",backLesson:"← Бозгашт ба дарс",lesson:"Дарс",done:"Гузашт",notStarted:"Оғоз нашудааст",open:"Кушодан",dialogue:"Муколама",textBlock:"Матн",startTest:"📝 Тестро супоридан",testTitle:"Тести дарс",question:"Савол",of:"аз",next:"Минбаъд →",finish:"Анҷом",passed:"Аъло! Дарс гузашт ✅",tryAgain:"Боз кӯшиш кун!",dictHeader:"Луғати калимаҳои чинӣ (300+)",searchPlaceholder:"Ҷустуҷӯ аз рӯи калима, пинйин ё тарҷума...",studyDesc:"Мо ба шумо барои дохил шудан ба донишгоҳҳои Чин, гирифтани стипендия ва грантҳо, омодагӣ ба имтиҳони HSK, гирифтани даъватнома ва раводид, инчунин мутобиқшавӣ ва таҳсил дар Чин кӯмак мекунем.",servicesTitle:"Самтҳои мо",s1:"<b>Дохилшавӣ:</b> бакалавриат, магистратура ва курсҳои забонӣ дар Чин",s2:"<b>Стипендия ва грантҳо:</b> CSC, стипендияҳои вилоятӣ ва донишгоҳӣ",s3:"<b>Омодагӣ ба HSK:</b> курсҳои забони чинӣ ва машқҳои амалӣ",s4:"<b>Ҳуҷҷатҳо ва раводид:</b> даъватнома, JW202 ва дастгирии раводид",contactsTitle:"Тамоси мустақим",lblPhone:"Телефон",tgText:"Навиштан дар Telegram",scoreLabel:"Натиҷаи шумо",listen:"🔊 Гӯш кардан",listeningTitle:"🎧 Тести гӯшкунӣ",listeningSub:"Овозро гӯш кунед ва ҷавоби дурустро интихоб намоед",replay:"🔊 Такрор гӯш кардан",lessonNum:"Дарс"},
+ru:{langWelcome:"Добро пожаловать!",langSub:"Забонро интихоб кунед · Выберите язык · Select language",appTitle:"Китайский язык",greeting:"Привет, ученик! 👋",progressLabel:"Прогресс обучения",completedText:"Пройдено уроков:",qLessons:"Уроки",qDict:"Словарь",qStudy:"Учёба в Китае",lessonAudioTitle:"🎧 Аудио-тесты по урокам (15 × 10)",lessonAudioSub:"Прослушай аудио и выбери правильный вариант на китайском",listenTitle:"🎧 Общий аудио-тест (50 вопросов)",listenSub:"Прослушай китайскую фразу и выбери правильный ответ из 4 вариантов",listenGo:"Начать →",lessonsHeader:"Уроки HSK 1",pyToggle:"Показывать пиньинь",backHome:"← Назад",backLessons:"← Назад к урокам",backLesson:"← Назад к уроку",lesson:"Урок",done:"Пройден",notStarted:"Не начат",open:"Открыть",dialogue:"Диалог",textBlock:"Текст",startTest:"📝 Пройти тест",testTitle:"Тест по уроку",question:"Вопрос",of:"из",next:"Далее →",finish:"Завершить",passed:"Отлично! Урок пройден ✅",tryAgain:"Попробуй ещё раз!",dictHeader:"Словарь китайских слов (300+)",searchPlaceholder:"Поиск по слову, пиньиню или переводу...",studyDesc:"Мы помогаем поступить в университеты Китая, оформить стипендию/грант, подготовиться к HSK, получить приглашение и визу, а также адаптироваться и учиться в Китае.",servicesTitle:"Наши направления",s1:"<b>Поступление:</b> бакалавриат, магистратура и языковые курсы в Китае",s2:"<b>Стипендии и гранты:</b> CSC, провинциальные и университетские стипендии",s3:"<b>Подготовка HSK:</b> курсы китайского языка и практика",s4:"<b>Документы и виза:</b> приглашение, JW202, визовая поддержка",contactsTitle:"Прямая связь",lblPhone:"Телефон",tgText:"Написать в Telegram",scoreLabel:"Ваш результат",listen:"🔊 Прослушать",listeningTitle:"🎧 Аудио-тест",listeningSub:"Прослушайте фразу и выберите правильный ответ",replay:"🔊 Повторить",lessonNum:"Урок"},
+en:{langWelcome:"Welcome!",langSub:"Забонро интихоб кунед · Выберите язык · Select language",appTitle:"Chinese Language",greeting:"Hello, student! 👋",progressLabel:"Learning progress",completedText:"Lessons completed:",qLessons:"Lessons",qDict:"Dictionary",qStudy:"Study in China",lessonAudioTitle:"🎧 Lesson Audio Tests (15 × 10)",lessonAudioSub:"Listen to audio and choose the correct Chinese option",listenTitle:"🎧 General Listening Test (50 questions)",listenSub:"Listen to the Chinese audio and choose the correct answer out of 4 options",listenGo:"Start →",lessonsHeader:"HSK 1 Lessons",pyToggle:"Show Pinyin",backHome:"← Back",backLessons:"← Back to lessons",backLesson:"← Back to lesson",lesson:"Lesson",done:"Completed",notStarted:"Not started",open:"Open",dialogue:"Dialogue",textBlock:"Text",startTest:"📝 Take Test",testTitle:"Lesson Test",question:"Question",of:"of",next:"Next →",finish:"Finish",passed:"Great! Lesson completed ✅",tryAgain:"Try again!",dictHeader:"Chinese Words Dictionary (300+)",searchPlaceholder:"Search word, pinyin or translation...",studyDesc:"We help you enter Chinese universities, get scholarships/grants, prepare for HSK, get an invitation and visa, as well as adapt and study in China.",servicesTitle:"Our Services",s1:"<b>Admissions:</b> Bachelor's, Master's and language courses in China",s2:"<b>Scholarships & Grants:</b> CSC, provincial and university scholarships",s3:"<b>HSK Preparation:</b> Chinese language courses and practice",s4:"<b>Documents & Visa:</b> Invitation letter, JW202, visa support",contactsTitle:"Direct Contact",lblPhone:"Phone",tgText:"Message on Telegram",scoreLabel:"Your score",listen:"🔊 Listen",listeningTitle:"🎧 Listening Test",listeningSub:"Listen to the audio and choose the correct answer",replay:"🔊 Replay",lessonNum:"Lesson"}
+};
+
+function L(s){return s.split(' ').map(p=>{const a=p.split('|');return[a[0],a[1]||'']})}
+
+const D={
+1:{i:"👋",t:["Приветствие и знакомство","Greetings & Introductions","Салом ва шиносоӣ"],d:[
+{t:["Диалог 1 (Приветствия)","Dialogue 1 (Greetings)","Муколама 1 (Саломшуӣ)"],l:[["A","Nǐ|你 hǎo|好 ！|！","Привет!","Hello!","Салом!"],["B","Nǐ|你 hǎo|好 ！|！","Привет!","Hello!","Салом!"],["A、B","Nín|您 hǎo|好 ！|！","Здравствуйте!","Hello! (polite)","Ассалом! (эҳтиромона)"],["C","Nǐmen|你们 hǎo|好 ！|！","Здравствуйте (всем)!","Hello everyone!","Салом ба ҳама!"]]},
+{t:["Диалог 2 (Как зовут)","Dialogue 2 (Names)","Муколама 2 (Номҳо)"],l:[["A","Nǐ|你 jiào|叫 shénme|什么 míngzi|名字 ？|？","Как тебя зовут?","What is your name?","Номи ту чист?"],["B","Wǒ|我 jiào|叫 Lǐ|李 Tiānmíng|天明 。|。","Меня зовут Ли Тяньмин.","My name is Li Tianming.","Номи ман Ли Тяньмин."],["A","Nǐ|你 jiào|叫 shénme|什么 ？|？","Как тебя зовут?","What's your name?","Номи ту чист?"],["A","Wǒ|我 jiào|叫 Wáng|王 Xiǎoyuè|小月 。|。","Меня зовут Ван Сяоюэ.","My name is Wang Xiaoyue.","Номи ман Ван Сяоюэ."]]},
+{t:["Диалог 3 (Знакомство)","Dialogue 3 (Meeting)","Муколама 3 (Шиносоӣ)"],l:[["A","Nǐ|你 hǎo|好 ！|！ Nǐ|你 jiào|叫 shénme|什么 míngzi|名字 ？|？","Привет! Как тебя зовут?","Hello! What is your name?","Салом! Номи ту чист?"],["B","Wǒ|我 jiào|叫 Lǐ|李 Tiānmíng|天明 。|。 Nǐ|你 ne|呢 ？|？","Меня зовут Ли Тяньмин. А тебя?","My name is Li Tianming. And you?","Номи ман Ли Тяньмин. Ту чӣ?"],["A","Wǒ|我 jiào|叫 Wáng|王 Xiǎoyuè|小月 。|。 Hěn|很 gāoxìng|高兴 rènshi|认识 nǐ|你 。|。","Меня зовут Ван Сяоюэ. Очень приятно познакомиться.","My name is Wang Xiaoyue. Nice to meet you.","Номи ман Ван Сяоюэ. Аз шиносоӣ бо шумо хеле хурсандам."],["B","Wǒ|我 yě|也 hěn|很 gāoxìng|高兴 rènshi|认识 nǐ|你 。|。","Мне тоже очень приятно познакомиться.","Nice to meet you too.","Ман низ аз шиносоӣ бо шумо хеле хурсандам."],["A","Zàijiàn|再见 ！|！","До свидания!","Goodbye!","Хайр! (То дидор!)"],["B","Zàijiàn|再见 ！|！","До свидания!","Goodbye!","Хайр!"]]}]},
+2:{i:"📞",t:["Номера и телефоны","Numbers & Phones","Рақамҳо ва телефонҳо"],d:[
+{t:["Диалог 1 (Номер комнаты)","Dialogue 1 (Room number)","Муколама 1 (Рақами хона)"],l:[["A","Nín|您 hǎo|好 ！|！ Nín|您 de|的 fángjiānhào|房间号 shì|是 309|309 。|。","Здравствуйте! Ваш номер комнаты — 309.","Hello! Your room number is 309.","Ассалом! Рақами хонаи шумо 309."],["B","Xièxie|谢谢 ！|！","Спасибо!","Thank you!","Ташаккур!"],["A","Bú|不 kèqi|客气 ！|！","Не за что!","You're welcome!","Марҳамат!"]]},
+{t:["Диалог 2 (Телефон Ли Мина)","Dialogue 2 (Li Ming's phone)","Муколама 2 (Телефони Ли Мин)"],l:[["A","Qǐngwèn|请问 ，|， Lǐ|李 Míng|明 de|的 diànhuàhào|电话号 shì|是 duōshao|多少 ？|？","Извините, какой номер телефона у Ли Мина?","Excuse me, what is Li Ming's phone number?","Бубахшед, рақами телефони Ли Мин чист?"],["B","51236789|51236789 。|。","51236789.","51236789.","51236789."],["A","Tā|他 de|的 fángjiānhào|房间号 shì|是 duōshao|多少 ？|？","А какой у него номер комнаты?","And what is his room number?","Рақами хонаи ӯ чист?"],["B","405|405 。|。","405.","405.","405."]]},
+{t:["Диалог 3 (Мобильные номера)","Dialogue 3 (Mobile numbers)","Муколама 3 (Рақамҳои мобилӣ)"],l:[["A","Nǐ|你 de|的 shǒujīhào|手机号 shì|是 duōshao|多少 ？|？","Какой у тебя номер мобильного телефона?","What is your mobile phone number?","Рақами телефони мобилии ту чист?"],["B","19623457735|19623457735 。|。 Nǐ|你 de|的 ne|呢 ？|？","19623457735. А у тебя?","19623457735. And yours?","19623457735. А ту чӣ?"],["A","Wǒ|我 de|的 shǒujīhào|手机号 shì|是 19256789924|19256789924 。|。","Мой номер мобильного телефона — 19256789924.","My mobile phone number is 19256789924.","Рақами мобилии ман 19256789924."]]}]},
+3:{i:"📅",t:["Даты, месяцы и годы","Dates, Months & Years","Сана, моҳ ва сол"],d:[
+{t:["Диалог 1 (Какое число)","Dialogue 1 (Date)","Муколама 1 (Шумора)"],l:[["A","Jīntiān|今天 jǐ|几 hào|号 ？|？","Какое сегодня число?","What is the date today?","Имрӯз чанд шумора аст?"],["B","Jīntiān|今天 4|4 yuè|月 1|1 hào|号 。|。","Сегодня 1 апреля.","Today is April 1st.","Имрӯз 1 апрел аст."],["A","Zuótiān|昨天 shì|是 3|3 yuè|月 30|30 hào|号 ma|吗 ？|？","Вчера было 30 марта?","Was yesterday March 30th?","Дируз 30 март буд?"],["B","Bú|不 shì|是 ，|， zuótiān|昨天 shì|是 3|3 yuè|月 31|31 hào|号 。|。","Нет, вчера было 31 марта.","No, yesterday was March 31st.","Не, дируз 31 март буд."]]},
+{t:["Диалог 2 (День недели)","Dialogue 2 (Weekday)","Муколама 2 (Рӯзи ҳафта)"],l:[["A","Jīntiān|今天 xīngqī|星期 jǐ|几 ？|？","Какой сегодня день недели?","What day of the week is it today?","Имрӯз рӯзи чандӯми ҳафта аст?"],["B","Jīntiān|今天 xīngqīrì|星期日 。|。","Сегодня воскресенье.","Today is Sunday.","Имрӯз якшанбе аст."],["A","Nǐ|你 qù|去 xuéxiào|学校 ma|吗 ？|？","Ты идёшь в школу?","Are you going to school?","Ту ба мактаб меравӣ?"],["B","Bú|不 qù|去 。|。 Wǒ|我 míngtiān|明天 qù|去 。|。","Не иду. Я пойду завтра.","No, I am not. I will go tomorrow.","Намеравам. Ман фардо меравам."],["A","Míngtiān|明天 jiàn|见 。|。","До завтра.","See you tomorrow.","То фардо."],["B","Míngtiān|明天 jiàn|见 。|。","До завтра.","See you tomorrow.","То фардо."]]},
+{t:["Диалог 3 (Год, месяц, день)","Dialogue 3 (Year, month, day)","Муколама 3 (Сол, моҳ, рӯз)"],l:[["A","Jīntiān|今天 shì|是 2026|2026 nián|年 12|12 yuè|月 30|30 rì|日 。|。","Сегодня 30 декабря 2026 года.","Today is December 30, 2026.","Имрӯз 30 декабри соли 2026 аст."],["B","Míngtiān|明天 shì|是 2027|2027 nián|年 1|1 yuè|月 1|1 rì|日 ！|！","Завтра 1 января 2027 года!","Tomorrow is January 1, 2027!","Фардо 1 январи соли 2027 аст!"],["A","Bú|不 duì|对 ，|， míngtiān|明天 shì|是 12|12 yuè|月 31|31 rì|日 。|。","Неверно, завтра 31 декабря.","Incorrect, tomorrow is December 31st.","Нодуруст, фардо 31 декабр аст."]]}]},
+4:{i:"⏰",t:["Время и расписание","Time and Schedules","Вақт ва ҷадвал"],d:[
+{t:["Диалог 1 (Учёба)","Dialogue 1 (Classes)","Муколама 1 (Дарсҳо)"],l:[["A","Xiànzài|现在 jǐ|几 diǎn|点 ？|？","Который сейчас час?","What time is it now?","Ҳозир соат чанд аст?"],["B","Xiànzài|现在 bā|八 diǎn|点 。|。","Сейчас восемь часов.","It is 8 o'clock.","Ҳозир соати ҳашт аст."],["A","Nǐ|你 jǐ|几 diǎn|点 shàngkè|上课 ？|？","Во сколько у тебя начинаются занятия?","What time do you start class?","Ту соати чанд дарс мехонӣ?"],["B","Wǒ|我 bā|八 diǎn|点 bàn|半 shàngkè|上课 。|。","Я начинаю занятия в 8:30.","I start class at 8:30.","Ман соати 8:30 дарс мехонам."],["A","Nǐ|你 jǐ|几 diǎn|点 xiàkè|下课 ？|？","Во сколько у тебя заканчиваются занятия?","What time do your classes end?","Ту соати чанд дарс тамом мешавад?"],["B","Zhōngwǔ|中午 shí'èr|十二 diǎn|点 shí|十 fēn|分 xiàkè|下课 。|。","Занятия заканчиваются в 12:10 дня.","Classes end at 12:10 PM.","Дарс соати 12:10-и рӯз тамом мешавад."]]},
+{t:["Диалог 2 (Рабочий день)","Dialogue 2 (Work day)","Муколама 2 (Рӯзи корӣ)"],l:[["A","Nǐ|你 jǐ|几 diǎn|点 shàngbān|上班 ？|？","Во сколько ты выходишь на работу?","What time do you start work?","Ту соати чанд ба кор меравӣ?"],["B","Shàngwǔ|上午 jiǔ|九 diǎn|点 。|。","В девять утра.","At 9 AM.","Соати нӯҳи субҳ."],["A","Jǐ|几 diǎn|点 xiàbān|下班 ？|？","Во сколько заканчиваешь работу?","What time do you finish work?","Соати чанд кор тамом мешавад?"],["B","Xiàwǔ|下午 wǔ|五 diǎn|点 bàn|半 。|。","В пять тридцать вечера.","At 5:30 PM.","Соати 5:30-и бегоҳ."],["A","Wǎnshang|晚上 jǐ|几 diǎn|点 chī|吃 fàn|饭 ？|？","Во сколько ужинаешь?","What time do you have dinner?","Соати чанд шом мехӯрӣ?"],["B","Qī|七 diǎn|点 。|。","В семь.","At 7.","Соати ҳафт."]]},
+{t:["Диалог 3 (Планы на завтра)","Dialogue 3 (Tomorrow's plans)","Муколама 3 (Нақшаҳои фардо)"],l:[["A","Nǐ|你 míngtiān|明天 shàngwǔ|上午 qù|去 xuéxiào|学校 ma|吗 ？|？","Ты завтра утром пойдёшь в школу?","Are you going to school tomorrow morning?","Ту фардо субҳ ба мактаб меравӣ?"],["B","Wǒ|我 shàngwǔ|上午 bú|不 qù|去 ，|， xiàwǔ|下午 qù|去 。|。","Я утром не пойду, пойду днём.","I won't go in the morning, I'll go in the afternoon.","Ман субҳ намеравам, бегоҳ меравам."],["A","Xiàwǔ|下午 jǐ|几 diǎn|点 qù|去 ？|？","Во сколько пойдёшь днём?","What time will you go in the afternoon?","Бегоҳ соати чанд меравӣ?"],["B","Liǎng|两 diǎn|点 。|。","В два часа.","At two o'clock.","Соати ду."],["A","Wǎnshang|晚上 jǐ|几 diǎn|点 dào|到 jiā|家 ？|？","Во сколько вернёшься домой?","What time will you arrive home?","Соати чанд ба хона мерасӣ?"],["B","Bā|八 diǎn|点 bàn|半 。|。","В восемь тридцать.","At 8:30.","Соати 8:30."]]}]},
+5:{i:"👨‍👩‍👧",t:["Семья","Family","Хонавода"],d:[
+{t:["Диалог 1 (Сколько человек в семье)","Dialogue 1 (Family size)","Муколама 1 (Шумораи аъзои хонавода)"],l:[["A","Nǐ|你 jiā|家 yǒu|有 jǐ|几 kǒu|口 rén|人 ？|？","Сколько человек в твоей семье?","How many people are in your family?","Дар хонаводаи ту чанд нафар ҳаст?"],["B","Wǒ|我 jiā|家 yǒu|有 sān|三 kǒu|口 rén|人 。|。","В моей семье три человека.","There are three people in my family.","Дар хонаводаи ман се нафар ҳаст."],["B","Bàba|爸爸 、|、 māma|妈妈 hé|和 wǒ|我 。|。 Nǐ|你 jiā|家 ne|呢 ？|？","Папа, мама и я. А у тебя?","Dad, mom and me. And you?","Папа, модар ва ман. Ту чӣ?"],["A","Wǒ|我 jiā|家 yǒu|有 sì|四 kǒu|口 rén|人 。|。","В моей семье четыре человека.","There are four people in my family.","Дар хонаводаи ман чор нафар ҳаст."],["B","Nǐ|你 yǒu|有 dìdi|弟弟 ma|吗 ？|？","У тебя есть младший брат?","Do you have a younger brother?","Ту бародари хурдӣ дорӣ?"],["A","Wǒ|我 yǒu|有 yí|一 gè|个 dìdi|弟弟 。|。","У меня есть один младший брат.","I have one younger brother.","Ман як бародари хурдӣ дорам."]]},
+{t:["Диалог 2 (Дочь и дети)","Dialogue 2 (Daughter & children)","Муколама 2 (Духтар ва кӯдакон)"],l:[["A","Tā|她 shì|是 nǐ|你 mèimei|妹妹 ma|吗 ？|？","Она твоя младшая сестра?","Is she your younger sister?","Вай хоҳари хурдии туст?"],["B","Tā|她 bú|不 shì|是 wǒ|我 mèimei|妹妹 ，|， tā|她 shì|是 wǒ|我 nǚ'ér|女儿 。|。","Она не моя младшая сестра, она моя дочь.","She is not my younger sister, she is my daughter.","Вай хоҳари хурдии ман нест, вай духтари ман аст."],["A","Nǐ|你 yǒu|有 háizi|孩子 ？|？","У тебя есть дети?","Do you have children?","Ту кӯдак дорӣ?"],["B","Duì|对 ，|， wǒ|我 yǒu|有 liǎng|两 gè|个 háizi|孩子 。|。","Да, у меня двое детей.","Yes, I have two children.","Бале, ман ду кӯдак дорам."],["A","Yí|一 gè|个 nǚ'ér|女儿 ，|， yí|一 gè|个 érzi|儿子 ？|？","Одна дочь, один сын?","One daughter, one son?","Як духтар, як писар?"],["B","Shì|是 liǎng|两 gè|个 nǚ'ér|女儿 。|。","Две дочери.","Two daughters.","Ду духтар."]]},
+{t:["Диалог 3 (Братья и сёстры)","Dialogue 3 (Siblings)","Муколама 3 (Бародарон ва хоҳарон)"],l:[["A","Nǐ|你 yǒu|有 gēge|哥哥 、|、 jiějie|姐姐 ma|吗 ？|？","У тебя есть старший брат или старшая сестра?","Do you have older brothers or sisters?","Ту бародар ё хоҳари калонӣ дорӣ?"],["B","Wǒ|我 méiyǒu|没有 gēge|哥哥 ，|， wǒ|我 yǒu|有 liǎng|两 gè|个 jiějie|姐姐 。|。","У меня нет старшего брата, но есть две старшие сестры.","I don't have an older brother, I have two older sisters.","Ман бародари калонӣ надорам, ду хоҳари калонӣ дорам."],["A","Nǐ|你 jiějie|姐姐 duō|多 dà|大 le|了 ？|？","Сколько лет твоим старшим сёстрам?","How old are your older sisters?","Хоҳарони калонии ту чанд солаанд?"],["B","Dàjiě|大姐 22|22 suì|岁 ，|， èrjiě|二姐 19|19 suì|岁 。|。","Старшей сестре 22 года, второй — 19 лет.","The eldest sister is 22, the second is 19.","Хоҳари калонӣ 22 сола, дуюмӣ 19 сола."],["A","Nǐ|你 yǒu|有 dìdi|弟弟 、|、 mèimei|妹妹 ma|吗 ？|？","У тебя есть младший брат или младшая сестра?","Do you have a younger brother or sister?","Ту бародар ё хоҳари хурдӣ дорӣ?"],["B","Méiyǒu|没有 。|。","Нет.","No.","Не."]]}]},
+6:{i:"🌍",t:["Люди и национальности","People & Nationalities","Одам ва миллатҳо"],d:[
+{t:["Диалог 1 (Кто это)","Dialogue 1 (Who is this)","Муколама 1 (Ин кист)"],l:[["A","Zhège|这个 nánháizi|男孩子 shì|是 shéi|谁 ？|？","Кто этот мальчик?","Who is this boy?","Ин писарбача кист?"],["B","Tā|他 shì|是 wǒ|我 tóngxué|同学 。|。","Он мой однокурсник (одноклассник).","He is my classmate.","Вай ҳамкурси ман аст."],["A","Nǐ|你 rènshi|认识 zhège|这个 nǚháizi|女孩子 ma|吗 ？|？","Ты знаешь эту девочку?","Do you know this girl?","Ту ин духтарчаро мешиносӣ?"],["B","Tā|她 shì|是 wǒmen|我们 de|的 lǎoshī|老师 。|。","Она наша учительница.","She is our teacher.","Вай муаллими мост."],["A","Wǒ|我 yě|也 rènshi|认识 tā|她 ，|， tā|她 shì|是 wǒ|我 gēge|哥哥 de|的 hǎo|好 péngyou|朋友 。|。","Я её тоже знаю, она хорошая подруга моего старшего брата.","I know her too, she is my older brother's good friend.","Ман ӯро низ мешиносам, вай дӯсти хуби бародари калонии ман аст."]]},
+{t:["Диалог 2 (Национальность и профессия)","Dialogue 2 (Nationality & Job)","Муколама 2 (Миллат ва касб)"],l:[["A","Nǐ|你 shì|是 nǎ|哪 guó|国 rén|人 ？|？","Ты из какой страны?","What nationality are you?","Ту аз кадом кишварӣ?"],["B","Wǒ|我 shì|是 Zhōngguórén|中国人 ，|， nǐ|你 ne|呢 ？|？","Я китаец, а ты?","I am Chinese, and you?","Ман чинӣ ҳастам, ту чӣ?"],["A","Wǒ|我 shì|是 Tàiguórén|泰国人 。|。","Я таец.","I am Thai.","Ман таиландӣ ҳастам."],["B","Nǐ|你 shì|是 xuésheng|学生 ma|吗 ？|？","Ты студент?","Are you a student?","Ту донишҷӯ ҳастӣ?"],["A","Wǒ|我 bú|不 shì|是 xuésheng|学生 ，|， wǒ|我 shì|是 Zhōngwén|中文 lǎoshī|老师 。|。","Я не студент, я учитель китайского языка.","I am not a student, I am a Chinese teacher.","Ман донишҷӯ нестам, ман муаллими забони чинӣ ҳастам."]]},
+{t:["Диалог 3 (Дети и учёба)","Dialogue 3 (Children & Studies)","Муколама 3 (Кӯдакон ва таҳсил)"],l:[["A","Nǐ|你 jiā|家 yǒu|有 jǐ|几 gè|个 háizi|孩子 ？|？","Сколько детей в твоей семье?","How many children are in your family?","Дар хонаводаи ту чанд кӯдак ҳаст?"],["B","Wǒ|我 jiā|家 yǒu|有 sān|三 gè|个 háizi|孩子 。|。 Wǒ|我 yǒu|有 yí|一 gè|个 dìdi|弟弟 hé|和 yí|一 gè|个 mèimei|妹妹 。|。","В моей семье трое детей. У меня есть один младший брат и одна младшая сестра.","There are three children in my family. I have a younger brother and a younger sister.","Дар хонаводаи ман се кӯдак ҳаст. Ман як бародар ва як хоҳари хурдӣ дорам."],["A","Nǐmen|你们 dōu|都 shì|是 xuésheng|学生 ma|吗 ？|？","Вы все ученики (студенты)?","Are you all students?","Шумо ҳама донишҷӯ ҳастед?"],["B","Shì|是 de|的 。|。 Wǒ|我 shì|是 dàxuéshēng|大学生 ，|， wǒ|我 dìdi|弟弟 shì|是 zhōngxuéshēng|中学生 ，|， wǒ|我 mèimei|妹妹 shì|是 xiǎoxuéshēng|小学生 。|。","Да. Я студент университета, мой брат учится в средней школе, а сестра — в начальной.","Yes. I am a university student, my brother is a middle school student, and my sister is a primary school student.","Бале. Ман донишҷӯи донишгоҳ ҳастам, бародарам таҳсилкунандаи мактаби миёна, хоҳарам таҳсилкунандаи мактаби ибтидоӣ аст."],["A","Nǐmen|你们 dōu|都 xuéxí|学习 Zhōngwén|中文 ma|吗 ？|？","Вы все изучаете китайский язык?","Do you all study Chinese?","Шумо ҳама забони чиниро меомӯзед?"],["B","Duì|对 ，|， wǒmen|我们 dōu|都 xuéxí|学习 Zhōngwén|中文 。|。","Да, мы все изучаем китайский язык.","Yes, we all study Chinese.","Бале, мо ҳама забони чиниро меомӯзем."]]}]},
+7:{i:"🏢",t:["Место и работа","Location & Work","Ҷой ва кор"],d:[
+{t:["Диалог 1 (Где собака и кошка)","Dialogue 1 (Where are pets)","Муколама 1 (Саг ва гурба куҷоянд)"],l:[["A","Xiǎogǒu|小狗 zài|在 nǎr|哪儿 ？|？","Где собачка?","Where is the puppy?","Сагча куҷост?"],["B","Xiǎogǒu|小狗 zài|在 fángjiān|房间 li|里 。|。","Собачка в комнате.","The puppy is in the room.","Сагча дар хона аст."],["A","Zài|在 nǎr|哪儿 ne|呢 ？|？ Wǒ|我 méi|没 kànjiàn|看见 。|。","Где же? Я не вижу.","Where? I don't see it.","Куҷо? Ман намебинам."],["B","Zài|在 nàli|那里 ，|， zài|在 yǐzi|椅子 xià|下 ne|呢 。|。","Вон там, под стулом.","Over there, under the chair.","Он ҷо, дар зери курсӣ."],["A","Xiǎomāo|小猫 ne|呢 ？|？","А кошка?","And the kitten?","Гурбача чӣ?"],["B","Xiǎomāo|小猫 zài|在 fángjiān|房间 wài|外 de|的 zhuōzi|桌子 shang|上 。|。","Кошка на столе снаружи комнаты.","The kitten is on the table outside the room.","Гурбача дар мизе, берун аз хона аст."]]},
+{t:["Диалог 2 (Где работают родители)","Dialogue 2 (Where parents work)","Муколама 2 (Волидон куҷо кор мекунанд)"],l:[["A","Nǐ|你 bàba|爸爸 zài|在 nǎr|哪儿 gōngzuò|工作 ？|？","Где работает твой папа?","Where does your father work?","Папаи ту куҷо кор мекунад?"],["B","Tā|他 zài|在 yīyuàn|医院 gōngzuò|工作 ，|， tā|他 shì|是 yīshēng|医生 。|。","Он работает в больнице, он врач.","He works in a hospital, he is a doctor.","Вай дар беморхона кор мекунад, вай духтур аст."],["A","Nǐ|你 māma|妈妈 zuò|做 shénme|什么 gōngzuò|工作 ？|？","Кем работает твоя мама?","What does your mother do?","Модари ту чӣ кор мекунад?"],["B","Tā|她 zài|在 xuéxiào|学校 gōngzuò|工作 ，|， tā|她 shì|是 lǎoshī|老师 。|。","Она работает в школе, она учительница.","She works at a school, she is a teacher.","Вай дар мактаб кор мекунад, вай муаллим аст."],["A","Nǐ|你 gēge|哥哥 ne|呢 ？|？ Tā|他 zài|在 nǎr|哪儿 gōngzuò|工作 ？|？","А твой старший брат? Где он работает?","And your older brother? Where does he work?","Бародари калонии ту чӣ? Вай куҷо кор мекунад?"],["B","Tā|他 zài|在 gōngsī|公司 gōngzuò|工作 。|。","Он работает в компании.","He works at a company.","Вай дар ширкат кор мекунад."]]},
+{t:["Диалог 3 (Ужин и планы на вечер)","Dialogue 3 (Dinner plans)","Муколама 3 (Шом ва нақшаҳо)"],l:[["A","Wèi|喂 ，|， nǐ|你 zài|在 nǎlǐ|哪里 ？|？","Алло, ты где?","Hello, where are you?","Алло, ту куҷоӣ?"],["B","Wǒ|我 zài|在 gōngsī|公司 。|。","Я в компании.","I am at the company.","Ман дар ширкат ҳастам."],["A","Jīntiān|今天 wǎnshang|晚上 zài|在 nǎlǐ|哪里 chī|吃 wǎnfàn|晚饭 ？|？","Где сегодня вечером будем ужинать?","Where shall we have dinner tonight?","Имрӯз бегоҳ куҷо шом мехӯрем?"],["B","Wǒ|我 qī|七 diǎn|点 dào|到 jiā|家 ，|， zài|在 jiā|家 chī|吃 wǎnfàn|晚饭 。|。 Érzi|儿子 ne|呢 ？|？","Я приду домой в семь и поужинаем дома. А сын?","I will get home at 7 and have dinner at home. And our son?","Ман соати ҳафт ба хона мерасам ва дар хона шом мехӯрем. Писар чӣ?"],["A","Érzi|儿子 liù|六 diǎn|点 xiàkè|下课 ，|， tā|他 hé|和 tóngxué|同学 zài|在 wàibian|外边 chī|吃 。|。","У сына занятия заканчиваются в шесть, он с одноклассниками поест снаружи.","Our son finishes class at 6, he will eat outside with classmates.","Писар соати шаш дарс тамом мекунад, вай бо ҳамкурсонаш берун хӯрок мехӯрад."]]}]},
+8:{i:"🍜",t:["Еда и напитки","Food & Drinks","Хӯрок ва нӯшокиҳо"],d:[
+{t:["Диалог 1 (Завтрак, обед и ужин)","Dialogue 1 (Meals)","Муколама 1 (Хӯрокҳо)"],l:[["A","Māma|妈妈 ，|， jīntiān|今天 zǎofàn|早饭 chī|吃 shénme|什么 ？|？","Мама, что сегодня на завтрак?","Mom, what are we eating for breakfast today?","Модар, имрӯз барои наҳорӣ чӣ мехӯрем?"],["B","Miànbāo|面包 、|、 jīdàn|鸡蛋 hé|和 niúnǎi|牛奶 。|。","Хлеб, яйца и молоко.","Bread, eggs, and milk.","Нон, тухм ва шир."],["A","Wǒ|我 bù|不 xiǎng|想 chī|吃 miànbāo|面包 ，|， wǒ|我 xiǎng|想 chī|吃 bāozi|包子 。|。","Я не хочу есть хлеб, я хочу есть баоцзы.","I don't want to eat bread, I want to eat steamed buns.","Ман нон хӯрдан намехоҳам, ман боузӣ хӯрдан мехоҳам."],["B","Jīntiān|今天 wǔfàn|午饭 chī|吃 bāozi|包子 。|。","Сегодня на обед будем есть баоцзы.","Today for lunch we will eat steamed buns.","Имрӯз барои хӯроки нисфирӯзӣ боузӣ мехӯрем."],["A","Wǎnfàn|晚饭 wǒmen|我们 chī|吃 shénme|什么 ？|？","Что мы будем есть на ужин?","What shall we eat for dinner?","Барои шом мо чӣ мехӯрем?"],["B","Wǎnfàn|晚饭 chī|吃 miàntiáor|面条儿 ，|， hǎo|好 ma|吗 ？|？","На ужин лапша, хорошо?","Noodles for dinner, okay?","Барои шом лапша, хуб аст?"]]},
+{t:["Диалог 2 (Что поесть и попить)","Dialogue 2 (Eat & Drink)","Муколама 2 (Хӯрок ва нӯшокӣ)"],l:[["A","Nǐ|你 xiǎng|想 chī|吃 shénme|什么 ？|？","Что ты хочешь поесть?","What do you want to eat?","Ту чӣ хӯрданӣ мехоҳӣ?"],["B","Wǒ|我 xiǎng|想 chī|吃 jiǎozi|饺子 ，|， nǐ|你 ne|呢 ？|？","Я хочу цзяоцзы (пельмени), а ты?","I want to eat dumplings, and you?","Ман ҷиозӣ мехоҳам, ту чӣ?"],["A","Wǒ|我 yě|也 xiǎng|想 chī|吃 jiǎozi|饺子 。|。","Я тоже хочу цзяоцзы.","I also want to eat dumplings.","Ман низ ҷиозӣ мехоҳам."],["B","Wǒmen|我们 hē|喝 shénme|什么 ？|？","Что мы будем пить?","What shall we drink?","Мо чӣ менӯшем?"],["A","Hē|喝 shuǐ|水 ba|吧 。|。","Давай пить воду.","Let's drink water.","Об нӯшем."],["B","Wǒ|我 bù|不 xiǎng|想 hē|喝 shuǐ|水 ，|， wǒ|我 xiǎng|想 hē|喝 chá|茶 。|。","Я не хочу пить воду, я хочу пить чай.","I don't want to drink water, I want to drink tea.","Ман об нӯшидан намехоҳам, ман чой нӯшидан мехоҳам."]]},
+{t:["Диалог 3 (Китайская еда в гостях)","Dialogue 3 (Chinese food)","Муколама 3 (Хӯроки чинӣ)"],l:[["A","Nǐ|你 wǎnfàn|晚饭 xiǎng|想 chī|吃 shénme|什么 ？|？","Что ты хочешь на ужин?","What do you want to eat for dinner?","Барои шом чӣ хӯрданӣ мехоҳӣ?"],["B","Wǒ|我 xiǎng|想 chī|吃 Zhōngguócài|中国菜 。|。","Я хочу китайскую кухню.","I want to eat Chinese food.","Ман таомҳои чиниро мехоҳам."],["A","Wǎnshang|晚上 lái|来 wǒ|我 jiā|家 ba|吧 ，|， wǒ|我 zuò|做 fàn|饭 。|。","Приходи вечером ко мне домой, я приготовлю еду.","Come to my home tonight, I will cook.","Бегоҳ ба хонаи ман биё, ман хӯрок мепазам."],["B","Nǐ|你 wǎnfàn|晚饭 zuò|做 shénme|什么 ？|？","Что ты приготовишь на ужин?","What will you cook for dinner?","Барои шом ту чӣ мепазӣ?"],["A","Mǐfàn|米饭 hé|和 cài|菜 。|。","Рис и блюда.","Rice and dishes.","Биринҷ ва хӯриш."],["B","Tài|太 hǎo|好 le|了 ！|！ Nǐ|你 zuò|做 de|的 cài|菜 hěn|很 hǎochī|好吃 ！|！","Отлично! Блюда, которые ты готовишь, очень вкусные!","Awesome! The dishes you cook are very delicious!","Олиҷаноб! Хӯрише, ки ту мепазӣ, хеле бомазза аст!"]]}]},
+9:{i:"🛒",t:["Покупки и цены","Shopping & Prices","Харид ва нархҳо"],d:[
+{t:["Диалог 1 (Яблоки)","Dialogue 1 (Apples)","Муколама 1 (Себҳо)"],l:[["A","Zhèxiē|这些 píngguǒ|苹果 duōshao|多少 qián|钱 ？|？","Сколько стоят эти яблоки?","How much are these apples?","Ин себҳо чанд пул мешаванд?"],["B","Dà|大 de|的 wǔ|五 kuài|块 yí|一 gè|个 。|。","Большие — пять юаней за штуку.","The big ones are five yuan each.","Калонӣ панҷ юан барои як дона."],["A","Yǒudiǎnr|有点儿 guì|贵 。|。 Nǎge|哪个 piányi|便宜 ？|？","Дороговато. Какие дешевле?","A bit expensive. Which ones are cheaper?","Каме гарон. Кадом арзонтар аст?"],["B","Nàxiē|那些 xiǎo|小 de|的 piányi|便宜 ，|， shí|十 kuài|块 qián|钱 sān|三 gè|个 。|。","Те маленькие дешевле — десять юаней за три штуки.","Those small ones are cheaper, ten yuan for three.","Онҳои хурд арзонтар, даҳ юан барои се дона."],["A","Wǒ|我 yào|要 yí|一 gè|个 dà|大 de|的 、|、 sān|三 gè|个 xiǎo|小 de|的 。|。","Мне нужно одно большое и три маленьких.","I want one big one and three small ones.","Ман як калон ва се хурд мехоҳам."],["B","Hǎo|好 。|。 Dà|大 de|的 、|、 xiǎo|小 de|的 dōu|都 hǎochī|好吃 ！|！","Хорошо. И большие, и маленькие — все вкусные!","Okay. Both the big and small ones are delicious!","Хуб. Калон ва хурд ҳама бомазза ҳастанд!"]]},
+{t:["Диалог 2 (Одежда)","Dialogue 2 (Clothes)","Муколама 2 (Либос)"],l:[["A","Zhè|这 jiàn|件 yīfu|衣服 duōshao|多少 qián|钱 ？|？","Сколько стоит эта одежда?","How much is this piece of clothing?","Ин либос чанд пул аст?"],["B","Wǔbǎi|五百 liùshíbā|六十八 （568）|（568） yuán|元 。|。","Пятьсот шестьдесят восемь (568) юаней.","Five hundred and sixty-eight (568) yuan.","Понсот шасту ҳашт (568) юан."],["A","Tài|太 guì|贵 le|了 ！|！ Nà|那 jiàn|件 duōshao|多少 qián|钱 ？|？","Слишком дорого! Сколько стоит та?","Too expensive! How much is that one?","Хеле гарон! Он чанд пул аст?"],["B","Nà|那 jiàn|件 jiǔshíjiǔ|九十九 （99）|（99） 。|。","Та — девяносто девять (99).","That one is ninety-nine (99).","Он наваду нӯҳ (99)."],["A","Jiǔshíjiǔ|九十九 kěyǐ|可以 ，|， bú|不 guì|贵 。|。","Девяносто девять — нормально, недорого.","Ninety-nine is okay, not expensive.","Наваду нӯҳ хуб аст, гарон нест."],["B","Mǎi|买 nà|那 jiàn|件 ba|吧 。|。","Купи ту.","Buy that one.","Онро бихар."]]},
+{t:["Диалог 3 (В супермаркете)","Dialogue 3 (Supermarket)","Муколама 3 (Супермаркет)"],l:[["A","Nǐmen|你们 qù|去 nǎr|哪儿 ？|？","Куда вы идёте?","Where are you going?","Шумо куҷо меравед?"],["B","Wǒmen|我们 yào|要 qù|去 chāoshì|超市 mǎi|买 dōngxi|东西 。|。","Мы идём в супермаркет за покупками.","We are going to the supermarket to buy things.","Мо ба супермаркет барои харид меравем."],["A","Nǐmen|你们 yào|要 mǎi|买 shénme|什么 ？|？","Что вы собираетесь купить?","What are you going to buy?","Шумо чӣ хариданӣ мешавед?"],["B","Wǒ|我 yào|要 mǎi|买 miànbāo|面包 、|、 niúnǎi|牛奶 ，|， hái|还 yào|要 mǎi|买 yìdiǎnr|一点儿 shuǐguǒ|水果 。|。","Я хочу купить хлеб, молоко, а также немного фруктов.","I want to buy bread, milk, and some fruit.","Ман нон, шир ва каме мева хариданӣ мешавам."],["C","Wǒ|我 yào|要 mǎi|买 yìxiē|一些 Zhōngguóchá|中国茶 。|。","Я хочу купить немного китайского чая.","I want to buy some Chinese tea.","Ман каме чои чинӣ хариданӣ мешавам."],["A","Nǐ|你 xǐhuan|喜欢 hē|喝 chá|茶 ma|吗 ？|？","Ты любишь пить чай?","Do you like drinking tea?","Ту чой нӯшиданро дӯст медорӣ?"],["C","Shì|是 de|的 ，|， wǒ|我 hěn|很 xǐhuan|喜欢 hē|喝 Zhōngguóchá|中国茶 。|。","Да, я очень люблю китайский чай.","Yes, I really like drinking Chinese tea.","Бале, ман чои чиниро нӯшиданро хеле дӯст медорам."]]}]},
+10:{i:"🏥",t:["Здоровье и визит к врачу","Health & Doctor","Саломатӣ ва духтур"],d:[
+{t:["Диалог 1 (Пропуск занятия)","Dialogue 1 (Missing class)","Муколама 1 (Набудан дар дарс)"],l:[["A","Wèi|喂 ，|， lǎoshī|老师 ，|， duìbuqǐ|对不起 ，|， wǒ|我 jīntiān|今天 bù|不 néng|能 qù|去 shàngkè|上课 le|了 。|。","Алло, учитель, извините, я сегодня не смогу прийти на занятия.","Hello teacher, sorry, I cannot come to class today.","Алло, муаллим, бубахшед, ман имрӯз ба дарс омада наметавонам."],["B","Nǐ|你 zěnme|怎么 le|了 ？|？","Что с тобой?","What's wrong with you?","Туро чӣ шуд?"],["A","Wǒ|我 juéde|觉得 wǒ|我 bìng|病 le|了 ，|， wǒ|我 yào|要 qù|去 yīyuàn|医院 kànbìng|看病 。|。","Я чувствую, что заболел, мне нужно пойти в больницу к врачу.","I feel sick, I need to go to the hospital to see a doctor.","Ман ҳис мекунам, ки бемор шудам, бояд ба беморхона ба назди духтур равам."],["B","Nǐ|你 bìng|病 le|了 ？|？ Shénme|什么 bìng|病 ？|？","Ты заболел? Какая болезнь?","You are sick? What illness?","Ту бемор шудӣ? Кадом беморӣ?"],["A","Wǒ|我 yě|也 bù|不 zhīdao|知道 ，|， wǒ|我 yào|要 qù|去 kàn|看 yīshēng|医生 。|。","Я и сам не знаю, мне нужно пойти к врачу.","I don't know either, I need to go see a doctor.","Ман худам ҳам намедонам, бояд ба духтур равам."],["B","Hǎo|好 de|的 。|。","Хорошо.","Okay.","Хуб."]]},
+{t:["Диалог 2 (У врача)","Dialogue 2 (At the doctor)","Муколама 2 (Дар назди духтур)"],l:[["A","Yīshēng|医生 ，|， wǒ|我 juéde|觉得 wǒ|我 shēngbìng|生病 le|了 。|。","Доктор, мне кажется, я заболел.","Doctor, I feel that I am sick.","Духтур, ба назарам ман бемор шудам."],["B","Nǎlǐ|哪里 yǒu|有 wèntí|问题 ？|？ Zhèlǐ|这里 ma|吗 ？|？","Где проблема? Здесь?","Where is the problem? Here?","Куҷо дард мекунад? Ин ҷо?"],["A","Duì|对 ，|， zhèlǐ|这里 。|。","Да, здесь.","Yes, here.","Бале, ин ҷо."],["B","Zuótiān|昨天 chī|吃 le|了 nǎxiē|哪些 dōngxi|东西 ？|？","Что ты ел вчера?","What things did you eat yesterday?","Дируз чӣ чизҳо хӯрдӣ?"],["A","Zuótiān|昨天 báitiān|白天 chī|吃 le|了 yìxiē|一些 shuǐguǒ|水果 ，|， wǎnshang|晚上 hē|喝 le|了 xiē|些 niúnǎi|牛奶 。|。","Вчера днём я ел немного фруктов, а вечером выпил молоко.","Yesterday during the day I ate some fruit, and in the evening I drank some milk.","Дируз рӯзона каме мева хӯрдам, бегоҳ каме шир нӯшидам."],["B","Bú|不 shì|是 dà|大 wèntí|问题 ，|， nǐ|你 huí|回 jiā|家 duō|多 hē|喝 yìdiǎnr|一点儿 rè|热 shuǐ|水 。|。","Не большая проблема, иди домой и выпей побольше горячей воды.","It is not a big problem, go home and drink more hot water.","Мушкилии калон нест, ба хона рав ва каме бештар оби гарм нӯш."]]},
+{t:["Диалог 3 (Самочувствие)","Dialogue 3 (Feeling better)","Муколама 3 (Ҳолати саломатӣ)"],l:[["A","Nǐ|你 zěnmeyàng|怎么样 le|了 ？|？ Xiànzài|现在 hǎo|好 yìdiǎnr|一点儿 le|了 ma|吗 ？|？","Как ты? Сейчас тебе стало немного лучше?","How are you feeling? Are you a bit better now?","Ҳолати ту чӣ хел? Ҳозир каме беҳтар шудӣ?"],["B","Wǒ|我 juéde|觉得 hǎo|好 duō|多 le|了 。|。","Мне намного лучше.","I feel much better.","Ман хеле беҳтар шудам."],["A","Yīshēng|医生 zěnme|怎么 shuō|说 ？|？","Что сказал врач?","What did the doctor say?","Духтур чӣ гуфт?"],["B","Yīshēng|医生 shuō|说 duō|多 hē|喝 shuǐ|水 ，|， duō|多 xiūxi|休息 。|。","Врач сказал пить больше воды и больше отдыхать.","The doctor said to drink more water and rest more.","Духтур гуфт, ки об бештар нӯш ва бештар истироҳат кун."],["A","Wǒ|我 mǎile|买了 rè|热 shuǐguǒchá|水果茶 ，|， nǐ|你 hē|喝 yìdiǎnr|一点儿 ba|吧 ！|！","Я купил горячий фруктовый чай, попей немного!","I bought hot fruit tea, drink some!","Ман чои гарми мевавӣ харидам, каме нӯш кун!"],["B","Tài|太 xièxie|谢谢 le|了 ！|！","Большое спасибо!","Thank you so much!","Ташаккури зиёд!"]]}]},
+11:{i:"📱",t:["Просьбы и телефон","Inquiries & Phone","Дархост ва телефон"],d:[
+{t:["Диалог 1 (В кино)","Dialogue 1 (To the cinema)","Муколама 1 (Ба кино)"],l:[["A","Wǎnshang|晚上 wǒmen|我们 qù|去 diànyǐngyuàn|电影院 kàn|看 diànyǐng|电影 ba|吧 。|。","Давайте вечером пойдём в кинотеатр смотреть фильм.","Let's go to the cinema to watch a movie tonight.","Биёед бегоҳ ба кино барои филм дидан равем."],["B","Hǎo|好 ，|， wǒmen|我们 zěnme|怎么 qù|去 ？|？","Хорошо, как мы поедем?","Okay, how shall we go?","Хуб, мо чӣ тавр равем?"],["A","Nǐ|你 huì|会 kāichē|开车 ma|吗 ？|？","Ты умеешь водить машину?","Can you drive?","Ту мошин ронда метавонӣ?"],["B","Wǒ|我 bú|不 huì|会 kāichē|开车 。|。","Я не умею водить машину.","I cannot drive.","Ман мошин ронда наметавонам."],["A","Wǒmen|我们 zuò|坐 chūzūchē|出租车 ba|吧 。|。","Давай поедем на такси.","Let's take a taxi.","Биёед бо таксӣ равем."],["B","Méi|没 wèntí|问题 。|。","Без проблем.","No problem.","Мушкил нест."]]},
+{t:["Диалог 2 (Разрешения)","Dialogue 2 (Permissions)","Муколама 2 (Иҷозат)"],l:[["A","Qǐngwèn|请问 zhèr|这儿 yǒu|有 rén|人 ma|吗 ？|？","Извините, здесь есть кто-нибудь?","Excuse me, is anyone here?","Бубахшед, ин ҷо касе ҳаст?"],["B","Méiyǒu|没有 rén|人 。|。","Никого нет.","No one is here.","Касе нест."],["A","Wǒ|我 néng|能 zuò|坐 zhèr|这儿 ma|吗 ？|？","Можно мне сесть сюда?","Can I sit here?","Метавонам ин ҷо нишинам?"],["B","Qǐng|请 zuò|坐 。|。","Пожалуйста, садитесь.","Please sit down.","Лутфан нишинед."],["A","Wǒ|我 néng|能 dǎ|打 diànhuà|电话 ma|吗 ？|？","Можно позвонить?","Can I make a phone call?","Метавонам занг занам?"],["B","Zhèr|这儿 bù|不 néng|能 dǎ|打 diànhuà|电话 ，|， qǐng|请 dào|到 wàibian|外边 dǎ|打 。|。","Здесь нельзя звонить, пожалуйста, позвоните снаружи.","You cannot make calls here, please call outside.","Ин ҷо занг задан мумкин нест, лутфан берун занг занед."]]},
+{t:["Диалог 3 (Где мой телефон)","Dialogue 3 (Where is my phone)","Муколама 3 (Телефони ман куҷост)"],l:[["A","Wǒ|我 de|的 shǒujī|手机 zài|在 nǎr|哪儿 ？|？","Где мой мобильный телефон?","Where is my mobile phone?","Телефони ман куҷост?"],["B","Nǐ|你 kàn|看 yíxià|一下 zhuōzi|桌子 shang|上 yǒu|有 ma|吗 ？|？","Посмотри, нет ли на столе?","Take a look, is it on the table?","Нига кун, дар миз ҳаст?"],["A","Méiyǒu|没有 。|。 Nǐ|你 néng|能 zhǎo|找 yíxià|一下 wǒ|我 de|的 shǒujī|手机 ma|吗 ？|？","Нет. Можешь поискать мой телефон?","No. Can you look for my mobile phone?","Нест. Метавонӣ телефони маро ҷустуҷӯ кунӣ?"],["B","Nǐ|你 tīng|听 ，|， zài|在 nàr|那儿 ma|吗 ？|？","Послушай, вон там?","Listen, is it over there?","Гӯш кун, он ҷо ҳаст?"],["A","Wǒ|我 tīngjiàn|听见 le|了 。|。 Shǒujī|手机 zài|在 wǒ|我 de|的 yīfu|衣服 li|里 。|。","Я услышал. Телефон в моей одежде.","I heard it. The phone is in my clothes.","Ман шунидам. Телефон дар либоси ман аст."]]},
+{t:["Текст (Телефоны — наши друзья)","Text (Phones are our friends)","Матн (Телефонҳо дӯстони мо)"],l:[["Текст","Èrshí|二十 nián|年 qián|前 ，|， rénmen|人们 qù|去 wàibian|外边 ，|， bù|不 zhīdào|知道 zěnme|怎么 qù|去 de|的 shíhou|时候 ，|， yào|要 wèn|问 hěn|很 duō|多 rén|人 。|。 Xiànzài|现在 ，|， rénmen|人们 yǒu|有 bù|不 zhīdào|知道 de|的 shì|事 ，|， kěyǐ|可以 wèn|问 shǒujī|手机 。|。 Shǒujī|手机 shì|是 wǒmen|我们 de|的 hǎo|好 péngyou|朋友 ，|， wǒmen|我们 dōu|都 hěn|很 xǐhuan|喜欢 tā|它 。|。","Двадцать лет назад, когда люди выходили наружу и не знали, как пройти, им приходилось спрашивать многих людей. Сейчас, если люди чего-то не знают, они могут спросить у мобильного телефона. Мобильный телефон — наш хороший друг, мы все его очень любим.","Twenty years ago, when people went out and did not know how to get somewhere, they had to ask many people. Now, when people do not know something, they can ask their mobile phone. Mobile phones are our good friends, we all like them very much.","Бист сол пеш, вақте ки одамон ба берун мерафтанд ва намедонистанд, ки чӣ тавр раванд, бояд аз бисёр одамон мепурсиданд. Ҳоло, вақте ки одамон чизеро намедонанд, метавонанд аз телефони мобилӣ пурсанд. Телефони мобилӣ дӯсти хуби мост, мо ҳама ӯро хеле дӯст медорем."]]}]},
+12:{i:"☀️",t:["Погода и советы","Weather & Suggestions","Обу ҳаво ва маслиҳат"],d:[
+{t:["Диалог 1 (Погода в Шанхае и Пекине)","Dialogue 1 (Weather)","Муколама 1 (Обу ҳаво)"],l:[["A","Shànghǎi|上海 tiānqì|天气 zěnmeyàng|怎么样 ？|？","Какая погода в Шанхае?","How is the weather in Shanghai?","Обу ҳавои Шанхай чӣ хел аст?"],["B","Hěn|很 hǎo|好 ，|， tiānqì|天气 bù|不 lěng|冷 bú|不 rè|热 。|。 Běijīng|北京 ne|呢 ？|？","Очень хорошая, погода не холодная и не жаркая. А в Пекине?","Very good, the weather is neither cold nor hot. And in Beijing?","Хеле хуб, ҳаво на хунук ва на гарм аст. Дар Пекин чӣ?"],["A","Běijīng|北京 zuótiān|昨天 wǎnshang|晚上 xià|下 yǔ|雨 le|了 ，|， jīntiān|今天 zǎoshang|早上 yǒudiǎnr|有点儿 lěng|冷 。|。","В Пекине вчера вечером шёл дождь, сегодня утром немного прохладно.","In Beijing it rained last night, and it is a bit cold this morning.","Дар Пекин дируз бегоҳ борон борид, имрӯз субҳ каме хунук аст."],["B","Zuótiān|昨天 yǔ|雨 dà|大 bu|不 dà|大 ？|？","Вчера дождь был сильный?","Was the rain heavy yesterday?","Дируз борон калон буд?"],["A","Bú|不 dà|大 。|。 Nǐ|你 shénme|什么 shíhou|时候 huí|回 Běijīng|北京 ？|？","Не сильный. Когда ты вернёшься в Пекин?","Not heavy. When will you return to Beijing?","Калон набуд. Ту кай ба Пекин бармегардӣ?"],["B","Sān|三 tiān|天 hòu|后 huí|回 Běijīng|北京 。|。","Через три дня вернусь в Пекин.","I will return to Beijing in three days.","Пас аз се рӯз ба Пекин бармегардам."]]},
+{t:["Диалог 2 (Снег)","Dialogue 2 (Snow)","Муколама 2 (Барф)"],l:[["A","Qǐchuáng|起床 ba|吧 ，|， wàibian|外边 xià|下 xuě|雪 le|了 。|。","Вставай, на улице пошёл снег.","Get up, it is snowing outside.","Хез, берун барф борида истодааст."],["B","Xuě|雪 dà|大 bu|不 dà|大 ？|？","Снег сильный?","Is the snow heavy?","Барф калон аст?"],["A","Xuě|雪 hěn|很 dà|大 。|。","Снег очень сильный.","The snow is very heavy.","Барф хеле калон аст."],["B","Tài|太 hǎo|好 le|了 ！|！ Wǒ|我 xǐhuan|喜欢 xuětiān|雪天 ，|， wǒ|我 yào|要 qù|去 wàibian|外边 wánr|玩儿 ！|！","Здорово! Я люблю снежную погоду, я пойду гулять на улицу!","Awesome! I like snowy days, I am going outside to play!","Олиҷаноб! Ман ҳавои барфиро дӯст медорам, ба берун ба бозӣ меравам!"],["A","Wàibian|外边 yǒudiǎnr|有点儿 lěng|冷 ，|， nǐ|你 yào|要 duō|多 chuān|穿 diǎnr|点儿 yīfu|衣服 。|。","На улице немного холодно, тебе нужно одеться потеплее.","It is a bit cold outside, you should wear more clothes.","Берун каме хунук аст, ту бояд либосро бештар пӯшӣ."],["B","Méishì|没事 ，|， wǒ|我 bú|不 lěng|冷 。|。","Ничего, мне не холодно.","It's fine, I am not cold.","Мушкил нест, ман хунук намехӯрам."]]},
+{t:["Диалог 3 (Поездка в Таиланд)","Dialogue 3 (Trip to Thailand)","Муколама 3 (Сафар ба Таиланд)"],l:[["A","Wǒ|我 míngnián|明年 xiǎng|想 qù|去 Tàiguó|泰国 wánr|玩儿 。|。","Я в следующем году хочу поехать в Таиланд.","I want to go to Thailand to travel next year.","Ман соли оянда мехоҳам ба Таиланд ба сафар равам."],["B","Tàiguó|泰国 hěn|很 piàoliang|漂亮 ，|， Tàiguócài|泰国菜 yě|也 hěn|很 hǎochī|好吃 。|。","Таиланд очень красивый, тайская кухня тоже очень вкусная.","Thailand is very beautiful, and Thai food is also very delicious.","Таиланд хеле зебост, таомҳои таиландӣ низ хеле бомазза ҳастанд."],["A","Wǒ|我 xiǎng|想 sì|四 yuè|月 qù|去 ，|， nà|那 shíhou|时候 rè|热 bu|不 rè|热 ？|？","Я хочу поехать в апреле, в это время жарко?","I want to go in April, is it hot at that time?","Ман мехоҳам дар апрел равам, он вақт гарм аст?"],["B","Sì|四 yuè|月 fēicháng|非常 rè|热 。|。","В апреле очень жарко.","It is very hot in April.","Дар апрел хеле гарм аст."],["A","Huì|会 xià|下 yǔ|雨 ma|吗 ？|？ Wǒ|我 bù|不 xǐhuan|喜欢 yǔtiān|雨天 。|。","Будет дождь? Я не люблю дождливую погоду.","Will it rain? I do not like rainy days.","Борон меборад? Ман ҳавои борониро дӯст намедорам."],["B","Huì|会 xià|下 yǔ|雨 。|。 Búyào|不要 sì|四 yuè|月 qù|去 ，|， nǐ|你 kěyǐ|可以 shíyī|十一 yuè|月 qù|去 。|。","Будет дождь. Не езжай в апреле, ты можешь поехать в ноябре.","It will rain. Do not go in April, you can go in November.","Борон меборад. Дар апрел нарав, метавонӣ дар ноябр равӣ."]]},
+{t:["Текст (Зимний Пекин)","Text (Winter in Beijing)","Матн (Зимистони Пекин)"],l:[["Текст","Qùnián|去年 shí'èr|十二 yuè|月 ，|， wǒ|我 hé|和 nǚpéngyou|女朋友 qùle|去了 Běijīng|北京 ，|， wǒmen|我们 zhù|住 zài|在 péngyou|朋友 jiā|家 。|。 Dào|到 Běijīng|北京 de|的 dì-yī|第一 tiān|天 ，|， Běijīng|北京 xià|下 xuě|雪 le|了 。|。 Kàndào|看到 xuě|雪 ，|， wǒ|我 hěn|很 gāoxìng|高兴 ，|， wǒ|我 juéde|觉得 Běijīng|北京 de|的 xuětiān|雪天 fēicháng|非常 piàoliang|漂亮 。|。 Wǒmen|我们 shàngwǔ|上午 zài|在 wàibian|外边 wánrle|玩儿了 xuě|雪 ，|， zhōngwǔ|中午 hái|还 chīle|吃了 Běijīngcài|北京菜 。|。 Běijīng|北京 zhēn|真 hǎowánr|好玩儿 ！|！","В декабре прошлого года мы с девушкой поехали в Пекин и жили у друга. В первый день приезда в Пекин пошёл снег. Увидев снег, я очень обрадовался; я считаю, что снежная погода в Пекине очень красивая. Утром мы играли в снегу на улице, а в полдень ещё ели пекинскую кухню. В Пекине действительно очень весело и интересно!","Last December, my girlfriend and I went to Beijing and stayed at a friend's home. On the first day in Beijing, it snowed. Seeing the snow, I was very happy; I think snowy days in Beijing are very beautiful. In the morning we played in the snow outside, and at noon we also ate Beijing food. Beijing is really fun!","Моҳи декабри соли гузашта ман ва духтарам ба Пекин рафтем ва дар хонаи дӯст зиндагӣ кардем. Рӯзи якуми расидан ба Пекин барф борид. Барфро дида ман хеле хурсанд шудам; ба назарам ҳавои барфии Пекин хеле зебост. Мо субҳ берун дар барф бозӣ кардем ва нисфирӯзӣ ҳам таомҳои Пекинро хӯрдем. Пекин воқеан ҷои хеле шавқовар аст!"]]}]},
+13:{i:"🚄",t:["Транспорт и поездки","Transportation & Travel","Нақлиёт ва сафар"],d:[
+{t:["Диалог 1 (Поездка в Шанхай)","Dialogue 1 (To Shanghai)","Муколама 1 (Ба Шанхай)"],l:[["A","Xīngqītiān|星期天 wǒ|我 hé|和 nánpéngyou|男朋友 yào|要 qù|去 Shànghǎi|上海 。|。","В воскресенье мы с парнем собираемся поехать в Шанхай.","On Sunday my boyfriend and I are going to Shanghai.","Рӯзи якшанбе ман ва дӯстписарам ба Шанхай меравем."],["B","Nǐmen|你们 zuò|坐 fēijī|飞机 qù|去 ma|吗 ？|？","Вы полетите на самолёте?","Are you going by plane?","Шумо бо тайёра меравед?"],["A","Bù|不 ，|， wǒmen|我们 zuò|坐 huǒchē|火车 qù|去 Shànghǎi|上海 。|。","Нет, мы поедем в Шанхай на поезде.","No, we are going to Shanghai by train.","Не, мо ба Шанхай бо қатор меравем."],["B","Zuò|坐 huǒchē|火车 yào|要 duōshao|多少 gè|个 xiǎoshí|小时 ？|？","Сколько часов нужно ехать на поезде?","How many hours does it take by train?","Бо қатор чанд соат вақт мегирад?"],["A","Sì|四 gè|个 bàn|半 xiǎoshí|小时 。|。 Wǒ|我 xǐhuan|喜欢 zuò|坐 huǒchē|火车 。|。","Четыре с половиной часа. Мне нравится ездить на поезде.","Four and a half hours. I like taking the train.","Чор ним соат. Ман бо қатор рафтанро дӯст медорам."],["B","Wǒ|我 yě|也 shì|是 ，|， zài|在 huǒchē|火车 shang|上 kěyǐ|可以 kàn|看 shū|书 、|、 kàn|看 diànyǐng|电影 、|、 shuìjiào|睡觉 。|。","Я тоже, в поезде можно читать книги, смотреть фильмы и спать.","Me too, on the train you can read books, watch movies, and sleep.","Ман низ, дар қатор метавон китоб хонд, филм дид ва хоб кард."]]},
+{t:["Диалог 2 (Опоздание и машина)","Dialogue 2 (Being late)","Муколама 2 (Дер мондан)"],l:[["A","Duìbuqǐ|对不起 ，|， wǒ|我 láiwǎn|来晚 le|了 。|。","Извини, я опоздал (пришёл поздно).","Sorry, I arrived late.","Бубахшед, ман дер мондам."],["B","Méi|没 guānxi|关系 。|。 Hái|还 shǎo|少 liǎng|两 gè|个 rén|人 ，|， tāmen|她们 yě|也 méi|没 dào|到 ne|呢 。|。","Ничего страшного. Ещё нет двух человек, они тоже ещё не пришли.","It's okay. Two people are still missing, they have not arrived either.","Мушкил нест. Ҳанӯз ду нафар кам аст, онҳо ҳам нарасидаанд."],["A","Jīntiān|今天 xià|下 xuě|雪 ，|， chūzūchē|出租车 tài|太 shǎo|少 le|了 。|。","Сегодня идёт снег, такси слишком мало.","It is snowing today, there are too few taxis.","Имрӯз барф меборад, таксиҳо хеле кам шудаанд."],["B","Nǐ|你 méi|没 kāichē|开车 ma|吗 ？|？","Ты разве не на машине?","Didn't you drive?","Ту мошин нарондаӣ?"],["A","Jīntiān|今天 xīngqīwǔ|星期五 ，|， wǒ|我 de|的 chē|车 bù|不 néng|能 kāi|开 。|。","Сегодня пятница, на моей машине нельзя ехать.","Today is Friday, my car is restricted from driving.","Имрӯз ҷумъа аст, мошини ман ронда намешавад."],["B","Huí|回 jiā|家 de|的 shíhou|时候 ，|， nǐ|你 zuò|坐 wǒ|我 de|的 chē|车 ba|吧 ，|， wǒ|我 kāichē|开车 le|了 。|。","Когда поедем домой, садись в мою машину, я на машине.","When going home, ride in my car, I drove today.","Вақти ба хона рафтан, ба мошини ман шин, ман бо мошин омадам."]]},
+{t:["Диалог 3 (Дорога в книжный магазин)","Dialogue 3 (To the bookstore)","Муколама 3 (Ба китобфурӯшӣ)"],l:[["A","Xiǎo|小 Wáng|王 ，|， nǐ|你 xiànzài|现在 yào|要 qù|去 nǎr|哪儿 ？|？","Сяо Ван, куда ты сейчас собираешься?","Xiao Wang, where are you going now?","Сяо Ван, ту ҳозир куҷо меравӣ?"],["B","Wǒ|我 yào|要 zuò|坐 Lǐ|李 xiānsheng|先生 de|的 chē|车 qù|去 shūdiàn|书店 。|。","Я поеду на машине господина Ли в книжный магазин.","I am taking Mr. Li's car to the bookstore.","Ман бо мошини ҷаноби Ли ба китобфурӯшӣ меравам."],["A","Kāichē|开车 yào|要 duōshao|多少 fēnzhōng|分钟 ？|？","Сколько минут ехать на машине?","How many minutes does it take to drive there?","Бо мошин чанд дақиқа вақт мегирад?"],["B","Sānshí|三十 fēnzhōng|分钟 ba|吧 。|。","Минут тридцать.","About thirty minutes.","Тақрибан си дақиқа."],["A","Shì|是 Dì-yī|第一 Zhōngxué|中学 qiánbian|前边 nà|那 jiā|家 shūdiàn|书店 ma|吗 ？|？","Это тот книжный магазин перед первой средней школой?","Is it that bookstore in front of No. 1 Middle School?","Он китобфурӯши пеши мактаби миёнаи якум аст?"],["B","Shì|是 de|的 ，|， mǎile|买了 shū|书 ，|， wǒmen|我们 hái|还 xiǎng|想 qù|去 Yīzhōng|一中 hòubian|后边 de|的 fàndiàn|饭店 chī|吃 fàn|饭 。|。","Да, после того как купим книги, мы ещё хотим пойти поесть в ресторан за первой школой.","Yes, after buying books, we also want to eat at the restaurant behind No. 1 Middle School.","Бале, пас аз харидани китобҳо мо боз мехоҳем ба тарабхонаи паси мактаби якум барои хӯрок равем."]]},
+{t:["Текст (Машины с ИИ)","Text (AI Cars)","Матн (Мошинҳои AI)"],l:[["Текст","Xiànzài|现在 yǒu|有 hěn|很 duō|多 chē|车 ，|， rén|人 kěyǐ|可以 kāi|开 ，|， AI|AI yě|也 kěyǐ|可以 kāi|开 。|。 Dàjiā|大家 kěyǐ|可以 zuò|坐 AI|AI kāi|开 de|的 chē|车 qù|去 shàngxué|上学 ，|， qù|去 shàngbān|上班 ，|， qù|去 shāngdiàn|商店 mǎi|买 dōngxi|东西 ……|…… Yǒude|有的 rén|人 juéde|觉得 zuò|坐 AI|AI kāi|开 de|的 chē|车 hěn|很 hǎowánr|好玩儿 ，|， yǒude|有的 rén|人 bù|不 xǐhuan|喜欢 。|。 Nǐ|你 ne|呢 ？|？","Сейчас есть много машин: люди могут водить, и ИИ тоже может водить. Все могут ездить на машинах, управляемых ИИ, в школу, на работу, в магазин за покупками… Некоторые люди считают, что ездить на машине с ИИ очень весело, а некоторым не нравится. А ты?","Now there are many cars: people can drive, and AI can also drive. Everyone can take AI-driven cars to go to school, go to work, and go to the store to buy things... Some people think riding in an AI-driven car is very fun, while some people do not like it. And you?","Ҳоло мошинҳо бисёранд: одамон ронда метавонанд ва AI низ ронда метавонад. Ҳама метавонанд бо мошинҳое, ки AI меронад, ба мактаб, ба кор ва ба мағоза барои харид раванд… Баъзе одамон фикр мекунанд, ки бо мошини AI рафтан хеле шавқовар аст, ва баъзеҳо дӯст намедоранд. Ту чӣ?"]]}]},
+14:{i:"🎵",t:["Хобби, отдых и свободное время","Hobbies & Free Time","Машғулият ва истироҳат"],d:[
+{t:["Диалог 1 (В гостях у старшей сестры)","Dialogue 1 (At sister's home)","Муколама 1 (Дар хонаи хоҳар)"],l:[["A","Jiějie|姐姐 ，|， nǐ|你 de|的 xīn|新 jiā|家 zhēn|真 piàoliang|漂亮 ！|！","Сестра, твой новый дом действительно красивый!","Sister, your new home is really beautiful!","Хоҳар, хонаи нави ту воқеан зебост!"],["B","Xièxie|谢谢 ！|！ Xiǎopéngyou|小朋友 ，|， gěi|给 nǐ|你 yí|一 gè|个 píngguǒ|苹果 。|。","Спасибо! Малыш, держи яблоко.","Thank you! Little one, here is an apple for you.","Ташаккур! Кӯдакҷон, ба ту як себ."],["A","Xièxie|谢谢 。|。 Jiějie|姐姐 ，|， nǐ|你 de|的 shū|书 zhēn|真 duō|多 ！|！ Wǒ|我 wèn|问 nǐ|你 yí|一 gè|个 wèntí|问题 ，|， nǐ|你 xǐhuan|喜欢 kàn|看 shénme|什么 shū|书 ？|？","Спасибо. Сестра, у тебя так много книг! Я задам тебе один вопрос: какие книги ты любишь читать?","Thanks. Sister, you have so many books! Let me ask you a question: what books do you like to read?","Ташаккур. Хоҳар, китобҳои ту хеле зиёданд! Ман як савол аз ту мепурсам: ту кадом китобҳоро дӯст мехонӣ?"],["B","Wǒ|我 xǐhuan|喜欢 dú|读 Zhōngwénshū|中文书 。|。","Я люблю читать книги на китайском языке.","I like reading Chinese books.","Ман китобҳои чиниро хонданро дӯст медорам."],["A","Nǐ|你 jiā|家 méiyǒu|没有 diànshì|电视 ma|吗 ？|？","У тебя дома нет телевизора?","Don't you have a TV at home?","Дар хонаи ту телевизор нест?"],["B","Méiyǒu|没有 。|。 Wǒ|我 hé|和 jiārén|家人 dōu|都 bú|不 ài|爱 kàn|看 diànshì|电视 。|。","Нет. Я и моя семья не любим смотреть телевизор.","No. My family and I do not like watching TV.","Нест. Ман ва хонаводаам телевизор диданро дӯст намедорем."]]},
+{t:["Диалог 2 (Кто чем любит заниматься)","Dialogue 2 (Hobbies & plans)","Муколама 2 (Машғулият ва нақшаҳо)"],l:[["A","Xiànzài|现在 hěn|很 duō|多 rén|人 dōu|都 bú|不 ài|爱 kàn|看 diànshì|电视 le|了 ，|， xiūxi|休息 de|的 shíhou|时候 ，|， dàjiā|大家 xǐhuan|喜欢 zuò|做 shénme|什么 ne|呢 ？|？","Сейчас многие люди не любят смотреть телевизор. Что же все любят делать во время отдыха?","Now many people do not like watching TV anymore; when resting, what does everyone like to do?","Ҳоло бисёр одамон телевизор диданро дӯст намедоранд; вақти истироҳат ҳама чӣ кор карданро дӯст медоранд?"],["B","Yǒuxiē|有些 rén|人 xǐhuan|喜欢 dúshū|读书 ，|， yǒuxiē|有些 rén|人 xǐhuan|喜欢 tīng|听 gē|歌 。|。","Некоторые люди любят читать, некоторые любят слушать музыку.","Some people like reading, and some people like listening to songs.","Баъзе одамон китоб хонданро дӯст медоранд, баъзеҳо суруд гӯш карданро дӯст медоранд."],["A","Nǐ|你 ne|呢 ？|？ Nǐ|你 xǐhuan|喜欢 zuò|做 shénme|什么 ？|？","А ты? Чем ты любишь заниматься?","And you? What do you like doing?","Ту чӣ? Ту чӣ кор карданро дӯст медорӣ?"],["B","Wǒ|我 xǐhuan|喜欢 tīng|听 gē|歌 ，|， yě|也 xǐhuan|喜欢 chàng|唱 gē|歌 。|。","Я люблю слушать музыку и также люблю петь.","I like listening to songs and also like singing.","Ман суруд гӯш карданро дӯст медорам ва суруданро низ дӯст медорам."],["A","Zhège|这个 xīngqītiān|星期天 wǒmen|我们 qù|去 chàng|唱 gē|歌 ba|吧 ？|？","Может, пойдём в это воскресенье петь?","Shall we go singing this Sunday?","Ин якшанбе ба сурудхонӣ равем?"],["B","Duìbuqǐ|对不起 ，|， zhège|这个 xīngqī|星期 wǒ|我 hěn|很 máng|忙 ，|， méiyǒu|没有 shíjiān|时间 。|。","Извини, на этой неделе я очень занят, у меня нет времени.","Sorry, I am very busy this week and have no time.","Бубахшед, ин ҳафта ман хеле банд ҳастам, вақт надорам."]]},
+{t:["Диалог 3 (Покупки в субботу)","Dialogue 3 (Saturday shopping)","Муколама 3 (Харид дар шанбе)"],l:[["A","Xiūxi|休息 de|的 shíhou|时候 nǐ|你 xǐhuan|喜欢 zuò|做 shénme|什么 ？|？","Что ты любишь делать во время отдыха?","What do you like to do when resting?","Вақти истироҳат ту чӣ кор карданро дӯст медорӣ?"],["B","Wǒ|我 xǐhuan|喜欢 hé|和 péngyou|朋友 qù|去 shāngdiàn|商店 mǎi|买 dōngxi|东西 。|。","Я люблю ходить с друзьями в магазин за покупками.","I like going to the store with friends to buy things.","Ман бо дӯстон ба мағоза барои харид рафтанро дӯст медорам."],["A","Zuótiān|昨天 xīngqīliù|星期六 ，|， nǐ|你 qù|去 mǎi|买 dōngxi|东西 le|了 ma|吗 ？|？","Вчера в субботу ты ходил за покупками?","Yesterday Saturday, did you go shopping?","Дируз шанбе ту ба харид рафтӣ?"],["B","Mǎile|买了 ，|， wǒ|我 mǎile|买了 liǎng|两 gè|个 bēizi|杯子 hé|和 yí|一 jiàn|件 yīfu|衣服 。|。","Да, я купил две чашки и одну одежду (кофту/куртку).","Yes, I bought two cups and one piece of clothing.","Бале, ман ду коса ва як либос харидам."],["A","Zhè|这 shì|是 nǐ|你 de|的 xīn|新 yīfu|衣服 ba|吧 。|。 Yīfu|衣服 shang|上 yǒu|有 liǎng|两 zhī|只 xiǎogǒu|小狗 ，|， tāmen|它们 zhēn|真 hǎokàn|好看 ！|！","Это твоя новая одежда, да? На ней две собачки, они такие красивые!","This is your new clothing, right? There are two little dogs on it, they look really nice!","Ин либоси нави туст, дуруст? Дар он ду сагча ҳаст, онҳо воқеан зебо ҳастанд!"],["B","Duì|对 ，|， nà|那 jiā|家 diàn|店 de|的 yīfu|衣服 dōu|都 hěn|很 hǎokàn|好看 。|。","Да, одежда в том магазине вся очень красивая.","Yes, the clothes in that store are all very nice.","Бале, либосҳои он мағоза ҳама хеле зебо ҳастанд."]]},
+{t:["Текст (Как менялись увлечения)","Text (Changing hobbies)","Матн (Тағйири машғулиятҳо)"],l:[["Текст","Shí|十 nián|年 qián|前 ，|， wǒ|我 shàng|上 xiǎoxué|小学 。|。 Nàge|那个 shíhou|时候 ，|， wǒ|我 xǐhuan|喜欢 zài|在 jiā|家 kàn|看 diànshì|电视 ，|， yě|也 xǐhuan|喜欢 qù|去 shūdiàn|书店 kàn|看 shū|书 。|。 Shàng|上 zhōngxué|中学 de|的 shíhou|时候 ，|， wǒ|我 xǐhuan|喜欢 qù|去 wàibian|外边 wánr|玩儿 ，|， yǒude|有的 shíhou|时候 wǒ|我 hé|和 tóngxué|同学 qù|去 chàng|唱 gē|歌 ，|， yǒude|有的 shíhou|时候 yě|也 qù|去 diànyǐngyuàn|电影院 kàn|看 diànyǐng|电影 。|。 Xiànzài|现在 ，|， wǒ|我 shàng|上 dàxué|大学 le|了 ，|， xuéxí|学习 hěn|很 máng|忙 ，|， kèhòu|课后 wǒ|我 xǐhuan|喜欢 wánr|玩儿 shǒujī|手机 、|、 wánr|玩儿 diànnǎo|电脑 ，|， hěn|很 shǎo|少 kàn|看 diànshì|电视 le|了 。|。","Десять лет назад я учился в начальной школе. В то время я любил смотреть дома телевизор, а также любил ходить в книжный магазин читать книги. Когда я учился в средней школе, я любил гулять на улице; иногда мы с одноклассниками ходили петь, а иногда ходили в кинотеатр смотреть фильмы. Сейчас я поступил в университет, учёба очень загруженная; после занятий я люблю сидеть в телефоне и играть на компьютере, а телевизор смотрю очень редко.","Ten years ago, I was in primary school. At that time, I liked watching TV at home, and I also liked going to the bookstore to read books. When I was in middle school, I liked going outside to play; sometimes my classmates and I went singing, and sometimes we went to the cinema to watch movies. Now, I am in university, my studies are very busy, and after class I like playing on my mobile phone and computer, and I rarely watch TV anymore.","Даҳ сол пеш ман дар мактаби ибтидоӣ таҳсил мекардам. Он вақт ман дар хона телевизор дидан ва ба китобфурӯшӣ рафта китоб хонданро дӯст медоштам. Вақте ки дар мактаби миёна таҳсил мекардам, ман ба берун ба бозӣ рафтанро дӯст медоштам; баъзан бо ҳамкурсонам ба сурудхонӣ мерафтам ва баъзан ба кинотеатр барои филм дидан мерафтам. Ҳоло ман ба донишгоҳ дохил шудаам, таҳсил хеле банд аст; пас аз дарс ман телефон ва компютер бозӣ карданро дӯст медорам ва телевизор хеле кам мебинам."]]}]},
+15:{i:"📖",t:["Изучение китайского и иероглифы","Learning Chinese & Characters","Омӯзиши чинӣ ва ҳарфҳо"],d:[
+{t:["Диалог 1 (В книжном магазине)","Dialogue 1 (Bookstore)","Муколама 1 (Китобфурӯшӣ)"],l:[["A","Nǚshì|女士 ，|， nín|您 hǎo|好 ！|！ Qǐngwèn|请问 ，|， nín|您 xiǎng|想 mǎi|买 shénme|什么 shū|书 ？|？","Здравствуйте, госпожа! Скажите, пожалуйста, какую книгу вы хотите купить?","Hello madam! May I ask, what book would you like to buy?","Ассалом, хонум! Лутфан, шумо кадом китобро хариданӣ мехоҳед?"],["B","Wǒ|我 nǚ'ér|女儿 zhèngzài|正在 xué|学 Hànyǔ|汉语 ，|， wǒ|我 xiǎng|想 mǎi|买 jǐ|几 běn|本 Hànyǔshū|汉语书 。|。","Моя дочь сейчас изучает китайский язык, я хочу купить несколько книг по китайскому языку.","My daughter is studying Chinese right now, I want to buy a few Chinese language books.","Духтари ман ҳоло забони чиниро меомӯзад, ман мехоҳам якчанд китоби забони чинӣ харам."],["A","Nín|您 nǚ'ér|女儿 duō|多 dà|大 le|了 ？|？","Сколько лет вашей дочери?","How old is your daughter?","Духтари шумо чанд сола аст?"],["B","Tā|她 liù|六 suì|岁 le|了 ，|， shàng|上 xiǎoxué|小学 。|。","Ей шесть лет, она ходит в начальную школу.","She is six years old and attends primary school.","Вай шаш сола аст ва ба мактаби ибтидоӣ меравад."],["A","Zhèbiān|这边 shì|是 dàxué|大学 Hànyǔshū|汉语书 ，|， xiǎopéngyou|小朋友 de|的 shū|书 dōu|都 zài|在 nàbian|那边 。|。","Здесь книги по китайскому для вузов, а детские книги все вон там.","Here are university Chinese books, and children's books are all over there.","Ин ҷо китобҳои забони чинӣ барои донишгоҳҳо ҳастанд ва китобҳои кӯдакон ҳама он тарафанд."],["B","Nǐmen|你们 shūdiàn|书店 mài|卖 de|的 Hànyǔshū|汉语书 zhēn|真 duō|多 ！|！ Wǒ|我 huì|会 zài|再 lái|来 。|。","В вашем книжном магазине так много книг по китайскому языку! Я ещё приду.","Your bookstore sells so many Chinese books! I will come again.","Дар китобфурӯши шумо китобҳои забони чинӣ хеле зиёданд! Ман боз меоям."]]},
+{t:["Диалог 2 (Где учить китайский)","Dialogue 2 (Where to study)","Муколама 2 (Куҷо омӯхтан)"],l:[["A","Nǐ|你 zài|在 tīng|听 shénme|什么 ne|呢 ？|？ Zhēn|真 hǎotīng|好听 ！|！","Что ты слушаешь? Так красиво (приятно) звучит!","What are you listening to? It sounds so nice!","Ту чӣ гӯш мекунӣ? Хеле хушоҳанг аст!"],["B","Wǒ|我 zài|在 tīng|听 Hànyǔgē|汉语歌 。|。","Я слушаю китайские песни.","I am listening to Chinese songs.","Ман сурудҳои чиниро гӯш мекунам."],["A","Nǐ|你 máng|忙 shénme|什么 ne|呢 ？|？ Zhuōzi|桌子 shang|上 dōu|都 shì|是 Hànyǔshū|汉语书 。|。","Чем ты занят? На столе сплошь книги по китайскому языку.","What are you busy with? The table is all covered with Chinese books.","Ту бо чӣ бандӣ? Рӯи миз ҳама китобҳои забони чинӣ ҳастанд."],["B","Jīnnián|今年 wǒ|我 yǒu|有 hěn|很 duō|多 kè|课 ，|， shàng|上 zhōngxué|中学 hòu|后 wǒ|我 hái|还 xuéle|学了 Hànyǔ|汉语 。|。","В этом году у меня много занятий, после средней школы я ещё изучал китайский язык.","This year I have many classes; after middle school I also studied Chinese.","Имсол ман дарсҳои зиёд дорам, баъди мактаби миёна ман ҳам забони чиниро омӯхтам."],["A","Nǐ|你 zài|在 nǎr|哪儿 xué|学 Hànyǔ|汉语 ？|？","Где ты изучаешь китайский язык?","Where do you study Chinese?","Ту забони чиниро куҷо меомӯзӣ?"],["B","Yíbàn|一半 shíjiān|时间 zài|在 xuéxiào|学校 xué|学 ，|， yíbàn|一半 shíjiān|时间 zài|在 jiā|家 kàn|看 diànnǎo|电脑 xué|学 。|。","Половину времени учусь в школе, половину времени учусь дома за компьютером.","Half the time I study at school, and half the time I study at home on the computer.","Нисфи вақт дар мактаб меомӯзам ва нисфи вақт дар хона бо компютер меомӯзам."]]},
+{t:["Диалог 3 (Почему «Ли Дуодо» и советы учителя)","Dialogue 3 (Advice)","Муколама 3 (Маслиҳатҳо)"],l:[["A","Nǐ|你 jiào|叫 Lǐ|李 Duōduo|多多 ？|？ Zhège|这个 míngzi|名字 zhēn|真 hǎowánr|好玩儿 ！|！","Тебя зовут Ли Дуодо? Это имя такое забавное!","Your name is Li Duoduo? This name is really fun!","Номи ту Ли Дуодо? Ин ном хеле ҷолиб аст!"],["B","Zhōngguórén|中国人 xǐhuan|喜欢 “duō|“多” ，|， tāmen|他们 ài|爱 shuō|说 “duō|“多 chī|吃 、|、 duō|多 hē|喝 、|、 duō|多 shuì|睡 、|、 duō|多 xiūxi|休息 ”|” 。|。","Китайцы любят иероглиф «多» (много), они любят говорить: «Ешь больше, пей больше, спи больше, отдыхай больше».","Chinese people like 'duo' (more), they love to say 'eat more, drink more, sleep more, rest more'.","Чиниҳо калимаи «дуо» (бисёр)-ро дӯст медоранд, онҳо мегӯянд: «бисёр хӯр, бисёр нӯш, бисёр хоб кун, бисёр истироҳат кун»."],["A","Wǒmen|我们 lǎoshī|老师 yě|也 xǐhuan|喜欢 “duō|“多” 。|。 Lǎoshī|老师 duì|对 wǒmen|我们 shuō|说 ，|， xué|学 Hànyǔ|汉语 yào|要 duō|多 tīng|听 、|、 duō|多 shuō|说 、|、 duō|多 kàn|看 。|。","Наш учитель тоже любит «много». Учитель говорит нам: чтобы учить китайский, нужно больше слушать, больше говорить, больше читать.","Our teacher also likes 'duo'. The teacher tells us: to learn Chinese, you must listen more, speak more, and read more.","Муаллими мо низ «бисёр»-ро дӯст медорад. Муаллим ба мо мегӯяд: барои омӯхтани забони чинӣ бояд бештар гӯш кунӣ, бештар гап занӣ ва бештар хонӣ."],["B","Duì|对 ！|！ Hái|还 yào|要 duō|多 dú|读 、|、 duō|多 xiě|写 ！|！","Верно! А ещё нужно больше читать и больше писать!","Right! And also read more and write more!","Дуруст! Боз бояд бештар хонд ва бештар навишт!"],["A","Lǎoshī|老师 hái|还 shuō|说 ，|， wǒmen|我们 yào|要 duō|多 hé|和 Zhōngguórén|中国人 shuōhuà|说话 。|。","Учитель ещё говорит, что нам нужно больше разговаривать с китайцами.","The teacher also says that we should talk more with Chinese people.","Муаллим ҳам мегӯяд, ки мо бояд бо чиниҳо бештар гап занем."],["B","Xué|学 Hànyǔ|汉语 yào|要 xué|学 de|的 dōngxi|东西 hái|还 zhēn|真 duō|多 ！|！","Да, в изучении китайского языка действительно так много всего нужно выучить!","Yes, there really are so many things to learn in Chinese!","Бале, дар омӯзиши забони чинӣ воқеан чизҳои зиёдро бояд омӯхт!"]]},
+{t:["Текст (Китайские иероглифы)","Text (Chinese characters)","Матн (Ҳарфҳои чинӣ)"],l:[["Текст","Liùqiān|六千 nián|年 qián|前 ，|， Zhōngguó|中国 yǒule|有了 Hànzì|汉字 。|。 Hànzì|汉字 hěn|很 hǎokàn|好看 ，|， yě|也 hěn|很 hǎowánr|好玩儿 。|。 “Yī|“一” hé|和 “rén|“人” shì|是 “dà|“大” zì|字 ，|， “dà|“大” hé|和 “yī|“一” shì|是 “tiān|“天” zì|字 ，|， “rì|“日” hé|和 “shí|“十” shì|是 “zǎo|“早” zì|字 ，|， “kǒu|“口” hé|和 “kǒu|“口” shì|是 “huí|“回” zì|字 。|。 Rènshi|认识 Hànzì|汉字 ，|， kěyǐ|可以 kàn|看 Zhōngwénshū|中文书 ，|， kěyǐ|可以 kàn|看 Zhōngwén|中文 diànyǐng|电影 ，|， hái|还 kěyǐ|可以 chàng|唱 Zhōngwéngē|中文歌 。|。 Xuéxí|学习 Zhōngwén|中文 ，|， kěyǐ|可以 rènshi|认识 Zhōngguó|中国 ，|， rènshi|认识 Zhōngguó|中国 péngyou|朋友 。|。 Wǒ|我 ài|爱 Hànzì|汉字 。|。","Шесть тысяч лет назад в Китае появились китайские иероглифы. Иероглифы очень красивые и очень интересные. «一» и «人» — это иероглиф «大», «大» и «一» — это «天», «日» и «十» — это «早», «口» и «口» — это «回». Зная иероглифы, можно читать китайские книги, смотреть китайские фильмы, а также петь китайские песни. Изучая китайский язык, можно познать Китай и познакомиться с китайскими друзьями. Я люблю китайские иероглифы.","Six thousand years ago, Chinese characters appeared in China. Chinese characters are very beautiful and very fun. '一' and '人' make the character '大', '大' and '一' make '天', '日' and '十' make '早', and '口' and '口' make '回'. Knowing Chinese characters, you can read Chinese books, watch Chinese movies, and also sing Chinese songs. Studying Chinese, you can come to know China and make Chinese friends. I love Chinese characters.","Шаш ҳазор сол пеш дар Чин ҳарфҳои чинӣ пайдо шуданд. Ҳарфҳои чинӣ хеле зебо ва хеле шавқоваранд. «一» ва «人» ҳарфи «大» мешаванд, «大» ва «一» ҳарфи «天», «日» ва «十» ҳарфи «早» ва «口» ва «口» ҳарфи «回» мешаванд. Бо донистани ҳарфҳои чинӣ метавон китобҳои чинӣ хонд, филмҳои чинӣ дид ва инчунин сурудҳои чиниро хонд. Бо омӯхтани забони чинӣ метавон Чинро шинохт ва бо дӯстони чинӣ шинос шуд. Ман ҳарфҳои чиниро дӯст медорам."]]}]}
+};
+
+const LESSON_AUDIO={
+1:["你好","您好","你们好","你叫什么名字","我叫李天明","我叫王小月","你呢","很高兴认识你","我也很高兴认识你","再见"],
+2:["你的房间号是309","谢谢","不客气","李明的电话号是多少","51236789","405","你的手机号是多少","我的手机号是19256789924","请问","房间号"],
+3:["今天几号","今天4月1号","昨天是3月30号吗","昨天是3月31号","今天星期几","今天星期日","你去学校吗","我明天去","明天见","昨天"],
+4:["现在几点","现在八点","你几点上课","我八点半上课","你几点下课","中午十二点十分下课","你几点上班","上午九点","下午五点半","晚上几点吃饭"],
+5:["你家有几口人","我家有三口人","爸爸、妈妈和我","我家有四口人","你有弟弟吗","我有一个弟弟","她是你妹妹吗","她是我女儿","你有孩子吗","我有两个孩子"],
+6:["这个男孩子是谁","他是我同学","你认识这个女孩子吗","她是我们的老师","你是哪国人","我是中国人","我是泰国人","你是学生吗","我是中文老师","我们都学习中文"],
+7:["小狗在哪儿","小狗在房间里","我没看见","在椅子下呢","小猫呢","你爸爸在哪儿工作","他在医院工作","你妈妈做什么工作","她在学校工作","他在公司工作"],
+8:["今天早饭吃什么","面包、鸡蛋和牛奶","我想吃包子","今天午饭吃包子","晚饭我们吃什么","晚饭吃面条儿","你想吃什么","我想吃饺子","我们喝什么","我想喝茶"],
+9:["这些苹果多少钱","大的五块一个","有点儿贵","哪个便宜","十块钱三个","这件衣服多少钱","太贵了","那件九十九","你们去哪儿","我们要去超市买东西"],
+10:["你怎么了","我觉得我病了","我要去医院看病","你病了","什么病","我要去看医生","医生，我觉得我生病了","昨天吃了哪些东西","多喝一点儿热水","我觉得好多了"],
+11:["晚上我们去电影院看电影吧","我们怎么去","你会开车吗","我不会开车","我们坐出租车吧","请问这儿有人吗","我能坐这儿吗","我能打电话吗","我的手机在哪儿","手机在我的衣服里"],
+12:["上海天气怎么样","天气不冷不热","北京呢","北京昨天下雨了","今天早上有点儿冷","外边下雪了","雪很大","我喜欢雪天","外边有点儿冷","我明年想去泰国玩儿"],
+13:["星期天我要去上海","你们坐飞机去吗","我们坐火车去上海","坐火车要多少个小时","四个半小时","我喜欢坐火车","对不起，我来晚了","今天下雪，出租车太少了","回家的时候，你坐我的车吧","开车要多少分钟"],
+14:["你的新家真漂亮","给你一个苹果","你的书真多","你喜欢看什么书","我喜欢读中文书","你家没有电视吗","休息的时候你喜欢做什么","我喜欢听歌，也喜欢唱歌","我们去唱歌吧","我买了两个杯子和一件衣服"],
+15:["您想买什么书","我女儿正在学汉语","她六岁了，上小学","这边是大学汉语书","你在听什么呢","我在听汉语歌","你在哪儿学汉语","你叫李多多","学汉语要多听、多说","我爱汉字"]
+};
+
+const LISTEN_Q=[
+["你好！","Nǐ hǎo!",0,["Привет!","До свидания","Спасибо","Извините"],["Hello!","Goodbye","Thank you","Sorry"],["Салом!","Хайр","Ташаккур","Бубахшед"]],
+["你叫什么名字？","Nǐ jiào shénme míngzi?",1,["Как дела?","Как тебя зовут?","Где ты?","Сколько лет?"],["How are you?","What is your name?","Where are you?","How old?"],["Ҳолат чӣ хел?","Номи ту чист?","Ту куҷоӣ?","Чанд солаӣ?"]],
+["再见！","Zàijiàn!",2,["Привет","Спасибо","До свидания","Пожалуйста"],["Hello","Thanks","Goodbye","Please"],["Салом","Ташаккур","Хайр","Лутфан"]],
+["谢谢！","Xièxie!",0,["Спасибо!","Извините!","Пока!","Привет!"],["Thank you!","Sorry!","Bye!","Hello!"],["Ташаккур!","Бубахшед!","Хайр!","Салом!"]],
+["不客气！","Bú kèqi!",1,["До свидания","Не за что","Как дела","Здравствуйте"],["Goodbye","You're welcome","How are you","Hello"],["Хайр","Марҳамат","Ҳолат чӣ хел","Ассалом"]],
+["手机号是多少？","Shǒujīhào shì duōshao?",2,["Как тебя зовут?","Где комната?","Какой номер мобильного?","Который час?"],["What's your name?","Where is room?","What's the mobile number?","What time?"],["Ном чист?","Хона куҷост?","Рақами мобилӣ чист?","Соат чанд?"]],
+["今天几号？","Jīntiān jǐ hào?",0,["Какое сегодня число?","Какой день недели?","Который час?","Какой год?"],["What date is today?","What day is today?","What time?","What year?"],["Имрӯз чанд шумора?","Имрӯз кадом рӯз?","Соат чанд?","Кадом сол?"]],
+["今天星期日。","Jīntiān xīngqīrì.",1,["Сегодня понедельник.","Сегодня воскресенье.","Сегодня суббота.","Сегодня пятница."],["Today is Monday.","Today is Sunday.","Today is Saturday.","Today is Friday."],["Имрӯз душанбе.","Имрӯз якшанбе.","Имрӯз шанбе.","Имрӯз ҷумъа."]],
+["明天见！","Míngtiān jiàn!",2,["Привет!","Спасибо!","До завтра!","Доброе утро!"],["Hello!","Thanks!","See you tomorrow!","Good morning!"],["Салом!","Ташаккур!","То фардо!","Субҳ ба хайр!"]],
+["现在几点？","Xiànzài jǐ diǎn?",0,["Который сейчас час?","Какое число?","Где ты?","Сколько стоит?"],["What time is it?","What date?","Where are you?","How much?"],["Ҳозир соат чанд?","Чанд шумора?","Ту куҷоӣ?","Чанд пул?"]],
+["八点半","bā diǎn bàn",1,["8:00","8:30","9:30","8:15"],["8:00","8:30","9:30","8:15"],["8:00","8:30","9:30","8:15"]],
+["你几点下班？","Nǐ jǐ diǎn xiàbān?",2,["Во сколько обед?","Во сколько встаёшь?","Во сколько с работы?","Во сколько спишь?"],["What time lunch?","What time wake up?","What time finish work?","What time sleep?"],["Соати чанд хӯрок?","Соати чанд хезӣ?","Соати чанд кор тамом?","Соати чанд хоб?"]],
+["你家有几口人？","Nǐ jiā yǒu jǐ kǒu rén?",0,["Сколько человек в семье?","Сколько детей?","Где семья?","Кто мама?"],["How many in family?","How many children?","Where family?","Who is mom?"],["Дар хонавода чанд нафар?","Чанд кӯдак?","Хонавода куҷо?","Модар кист?"]],
+["我有一个弟弟。","Wǒ yǒu yí gè dìdi.",1,["У меня есть старший брат.","У меня есть младший брат.","У меня есть сестра.","У меня есть сын."],["I have an older brother.","I have a younger brother.","I have a sister.","I have a son."],["Ман бародари калонӣ дорам.","Ман бародари хурдӣ дорам.","Ман хоҳар дорам.","Ман писар дорам."]],
+["她是我女儿。","Tā shì wǒ nǚ'ér.",2,["Она моя мама.","Она моя сестра.","Она моя дочь.","Она моя жена."],["She is my mom.","She is my sister.","She is my daughter.","She is my wife."],["Вай модари ман аст.","Вай хоҳари ман аст.","Вай духтари ман аст.","Вай ҳамсари ман аст."]],
+["大姐22岁，二姐19岁。","Dàjiě èrshí'èr suì, èrjiě shíjiǔ suì.",3,["22 и 19 лет (братья)","20 и 19","22 и 20","22 и 19 лет (сёстры)"],["22 & 19 (brothers)","20 & 19","22 & 20","22 & 19 (sisters)"],["22 ва 19 (бародарон)","20 ва 19","22 ва 20","22 ва 19 (хоҳарон)"]],
+["你是哪国人？","Nǐ shì nǎ guó rén?",0,["Ты какой национальности?","Как тебя зовут?","Ты студент?","Где ты живёшь?"],["What nationality are you?","What is your name?","Are you a student?","Where do you live?"],["Ту аз кадом кишварӣ?","Номи ту чист?","Ту донишҷӯӣ?","Куҷо зиндагӣ мекунӣ?"]],
+["我是中国人。","Wǒ shì Zhōngguórén.",1,["Я таец.","Я китаец.","Я русский.","Я студент."],["I am Thai.","I am Chinese.","I am Russian.","I am a student."],["Ман таиландӣ ҳастам.","Ман чинӣ ҳастам.","Ман рус ҳастам.","Ман донишҷӯ ҳастам."]],
+["我是中文老师。","Wǒ shì Zhōngwén lǎoshī.",2,["Я ученик.","Я врач.","Я учитель китайского.","Я инженер."],["I am a student.","I am a doctor.","I am a Chinese teacher.","I am an engineer."],["Ман донишҷӯ ҳастам.","Ман духтур ҳастам.","Ман муаллими чинӣ ҳастам.","Ман муҳандис ҳастам."]],
+["我是大学生。","Wǒ shì dàxuéshēng.",3,["Я школьник.","Я учитель.","Я ребёнок.","Я студент университета."],["I am a schoolboy.","I am a teacher.","I am a child.","I am a university student."],["Ман таҳсилкунандаи мактаб.","Ман муаллим.","Ман кӯдак.","Ман донишҷӯи донишгоҳ."]],
+["小狗在房间里。","Xiǎogǒu zài fángjiān li.",0,["Собака в комнате.","Кошка на столе.","Собака под стулом.","Кошка в комнате."],["Dog in room.","Cat on table.","Dog under chair.","Cat in room."],["Саг дар хона.","Гурба дар миз.","Саг дар зери курсӣ.","Гурба дар хона."]],
+["他在医院工作。","Tā zài yīyuàn gōngzuò.",1,["Он в школе.","Он в больнице.","Он в компании.","Он дома."],["He at school.","He at hospital.","He at company.","He at home."],["Вай дар мактаб.","Вай дар беморхона.","Вай дар ширкат.","Вай дар хона."]],
+["我在公司。","Wǒ zài gōngsī.",2,["Я дома.","Я в школе.","Я в компании.","Я в магазине."],["I am home.","I am at school.","I am at the company.","I am at the store."],["Ман дар хона.","Ман дар мактаб.","Ман дар ширкат.","Ман дар мағоза."]],
+["我想吃包子。","Wǒ xiǎng chī bāozi.",0,["Я хочу баоцзы.","Я хочу лапшу.","Я хочу рис.","Я хочу чай."],["I want baozi.","I want noodles.","I want rice.","I want tea."],["Ман боузӣ мехоҳам.","Ман лапша мехоҳам.","Ман биринҷ мехоҳам.","Ман чой мехоҳам."]],
+["我想吃饺子。","Wǒ xiǎng chī jiǎozi.",1,["Я хочу хлеб.","Я хочу пельмени.","Я хочу молоко.","Я хочу фрукты."],["I want bread.","I want dumplings.","I want milk.","I want fruit."],["Ман нон мехоҳам.","Ман ҷиозӣ мехоҳам.","Ман шир мехоҳам.","Ман мева мехоҳам."]],
+["我想喝茶。","Wǒ xiǎng hē chá.",2,["Я хочу воду.","Я хочу молоко.","Я хочу чай.","Я хочу кофе."],["I want water.","I want milk.","I want tea.","I want coffee."],["Ман об мехоҳам.","Ман шир мехоҳам.","Ман чой мехоҳам.","Ман қаҳва мехоҳам."]],
+["你做的菜很好吃！","Nǐ zuò de cài hěn hǎochī!",3,["Ты хорошо спишь!","Ты красиво рисуешь!","Ты быстро бегаешь!","Твои блюда очень вкусные!"],["You sleep well!","You draw nicely!","You run fast!","Your dishes are delicious!"],["Ту хуб мехобӣ!","Ту зебо мекашӣ!","Ту тез медавоӣ!","Таомҳои ту хеле бомазза ҳастанд!"]],
+["这些苹果多少钱？","Zhèxiē píngguǒ duōshao qián?",0,["Сколько стоят эти яблоки?","Сколько стоят эти чашки?","Где яблоки?","Ты любишь яблоки?"],["How much are these apples?","How much are these cups?","Where are apples?","Do you like apples?"],["Ин себҳо чанд пуланд?","Ин косаҳо чанд пуланд?","Себҳо куҷоянд?","Себ дӯст медорӣ?"]],
+["太贵了！","Tài guì le!",1,["Очень вкусно!","Слишком дорого!","Очень дешёво!","Очень далеко!"],["Very tasty!","Too expensive!","Very cheap!","Too far!"],["Хеле бомазза!","Хеле гарон!","Хеле арзон!","Хеле дур!"]],
+["大的五块一个。","Dà de wǔ kuài yí gè.",2,["Маленькие 5 за три.","Большие 10 за один.","Большие 5 за штуку.","Маленькие 10 за три."],["Small 5 for three.","Big 10 each.","Big 5 each.","Small 10 for three."],["Хурд 5 барои се.","Калон 10 барои як.","Калон 5 барои як дона.","Хурд 10 барои се."]],
+["我要买一点儿水果。","Wǒ yào mǎi yìdiǎnr shuǐguǒ.",3,["Я хочу купить хлеб.","Я хочу купить молоко.","Я хочу купить чай.","Я хочу купить немного фруктов."],["I want to buy bread.","I want to buy milk.","I want to buy tea.","I want to buy some fruit."],["Ман нон мехарам.","Ман шир мехарам.","Ман чой мехарам.","Ман каме мева мехарам."]],
+["你怎么了？","Nǐ zěnme le?",0,["Что с тобой?","Где ты?","Который час?","Сколько лет?"],["What's wrong?","Where are you?","What time?","How old?"],["Туро чӣ шуд?","Ту куҷоӣ?","Соат чанд?","Чанд солаӣ?"]],
+["我觉得我生病了。","Wǒ juéde wǒ shēngbìng le.",1,["Я устал.","Я заболел.","Я голоден.","Я счастлив."],["I am tired.","I feel sick.","I am hungry.","I am happy."],["Ман хаста шудам.","Ман бемор шудам.","Ман гурусна ҳастам.","Ман хурсандам."]],
+["请多喝一点儿热水。","Qǐng duō hē yìdiǎnr rè shuǐ.",2,["Пей больше молока.","Пей больше чая.","Пей больше горячей воды.","Пей больше сока."],["Drink more milk.","Drink more tea.","Drink more hot water.","Drink more juice."],["Шир бештар нӯш.","Чой бештар нӯш.","Оби гарм бештар нӯш.","Шарбат бештар нӯш."]],
+["我觉得好多了。","Wǒ juéde hǎo duō le.",3,["Мне хуже.","Я замёрз.","Я голоден.","Мне намного лучше."],["I feel worse.","I am cold.","I am hungry.","I feel much better."],["Ҳолам бадтар.","Ман хунук хӯрдам.","Ман гурусна ҳастам.","Ман хеле беҳтар шудам."]],
+["你会开车吗？","Nǐ huì kāichē ma?",0,["Ты умеешь водить?","Ты умеешь готовить?","Ты умеешь плавать?","Ты умеешь петь?"],["Can you drive?","Can you cook?","Can you swim?","Can you sing?"],["Мошин ронда метавонӣ?","Хӯрок пухта метавонӣ?","Шиноварӣ карда метавонӣ?","Суруда метавонӣ?"]],
+["没问题。","Méi wèntí.",1,["Есть проблема.","Без проблем.","Не знаю.","Извините."],["There is a problem.","No problem.","I don't know.","Sorry."],["Мушкил ҳаст.","Мушкил нест.","Намедонам.","Бубахшед."]],
+["手机在我的衣服里。","Shǒujī zài wǒ de yīfu li.",2,["Телефон на столе.","Телефон в сумке.","Телефон в моей одежде.","Телефон под стулом."],["Phone on table.","Phone in bag.","Phone in my clothes.","Phone under chair."],["Телефон дар миз.","Телефон дар сумка.","Телефон дар либоси ман.","Телефон дар зери курсӣ."]],
+["上海天气怎么样？","Shànghǎi tiānqì zěnmeyàng?",0,["Какая погода в Шанхае?","Какая погода в Пекине?","Где Шанхай?","Ты был в Шанхае?"],["Weather in Shanghai?","Weather in Beijing?","Where is Shanghai?","Have you been to Shanghai?"],["Обу ҳавои Шанхай чӣ хел?","Обу ҳавои Пекин чӣ хел?","Шанхай куҷост?","Дар Шанхай будӣ?"]],
+["外边下雪了。","Wàibian xià xuě le.",1,["На улице дождь.","На улице снег.","На улице жарко.","На улице ветер."],["It's raining outside.","It's snowing outside.","It's hot outside.","It's windy outside."],["Берун борон.","Берун барф.","Берун гарм.","Берун шамол."]],
+["雪很大。","Xuě hěn dà.",2,["Дождь сильный.","Ветер сильный.","Снег сильный.","Туман сильный."],["Rain is heavy.","Wind is strong.","Snow is heavy.","Fog is thick."],["Борон калон.","Шамол калон.","Барф калон.","Туман ғафс."]],
+["我不喜欢雨天。","Wǒ bù xǐhuan yǔtiān.",3,["Я не люблю снег.","Я не люблю жару.","Я не люблю холод.","Я не люблю дождливую погоду."],["I don't like snow.","I don't like heat.","I don't like cold.","I don't like rainy days."],["Барф дӯст надорам.","Гармӣ дӯст надорам.","Хунукӣ дӯст надорам.","Ҳавои борониро дӯст надорам."]],
+["我们坐火车去上海。","Wǒmen zuò huǒchē qù Shànghǎi.",0,["Мы летим в Шанхай.","Мы едем в Шанхай на поезде.","Мы едем в Пекин.","Мы идём пешком."],["We fly to Shanghai.","We go to Shanghai by train.","We go to Beijing.","We walk."],["Мо ба Шанхай бо тайёра.","Мо ба Шанхай бо қатор.","Мо ба Пекин.","Мо пиёда."]],
+["四个半小时。","Sì gè bàn xiǎoshí.",1,["3.5 часа","4.5 часа","5 часов","4 часа"],["3.5 hours","4.5 hours","5 hours","4 hours"],["3.5 соат","4.5 соат","5 соат","4 соат"]],
+["对不起，我来晚了。","Duìbuqǐ, wǒ láiwǎn le.",2,["Спасибо, я пришёл.","Извините, я ушёл.","Извините, я опоздал.","До свидания."],["Thanks, I came.","Sorry, I left.","Sorry, I am late.","Goodbye."],["Ташаккур, омадам.","Бубахшед, рафтам.","Бубахшед, ман дер мондам.","Хайр."]],
+["开车要多少分钟？","Kāichē yào duōshao fēnzhōng?",3,["Сколько часов?","Сколько дней?","Сколько стоит?","Сколько минут ехать?"],["How many hours?","How many days?","How much?","How many minutes to drive?"],["Чанд соат?","Чанд рӯз?","Чанд пул?","Бо мошин чанд дақиқа?"]],
+["休息的时候你喜欢做什么？","Xiūxi de shíhou nǐ xǐhuan zuò shénme?",0,["Что любишь делать на отдыхе?","Что любишь есть?","Куда любишь ходить?","С кем любишь говорить?"],["What do you like doing when resting?","What do you like eating?","Where do you like going?","Who do you like talking to?"],["Вақти истироҳат чӣ дӯст медорӣ?","Чӣ хӯрданро дӯст медорӣ?","Куҷо рафтанро дӯст медорӣ?","Бо кӣ гап заданро дӯст медорӣ?"]],
+["我喜欢听歌，也喜欢唱歌。","Wǒ xǐhuan tīng gē, yě xǐhuan chàng gē.",1,["Люблю читать и писать.","Люблю слушать и петь.","Люблю смотреть кино.","Люблю играть."],["Like reading & writing.","Like listening & singing.","Like watching movies.","Like playing."],["Хондан ва навиштан.","Гӯш кардан ва сурудан.","Филм дидан.","Бозӣ кардан."]],
+["你的新家真漂亮！","Nǐ de xīn jiā zhēn piàoliang!",2,["Твоя новая книга красивая!","Твоя новая машина красивая!","Твой новый дом красивый!","Твоя новая одежда красивая!"],["Your new book is nice!","Your new car is nice!","Your new home is beautiful!","Your new clothes are nice!"],["Китоби нави ту зебо!","Мошини нави ту зебо!","Хонаи нави ту зебо!","Либоси нави ту зебо!"]],
+["衣服上有两只小狗。","Yīfu shang yǒu liǎng zhī xiǎogǒu.",3,["На одежде две кошки.","На столе две чашки.","В комнате две собачки.","На одежде две собачки."],["Two cats on clothes.","Two cups on table.","Two dogs in room.","Two little dogs on clothes."],["Ду гурба дар либос.","Ду коса дар миз.","Ду сагча дар хона.","Ду сагча дар либос."]],
+["我女儿正在学汉语。","Wǒ nǚ'ér zhèngzài xué Hànyǔ.",0,["Моя дочь учит китайский.","Мой сын учит китайский.","Моя сестра учит китайский.","Моя мама учит китайский."],["My daughter is studying Chinese.","My son is studying Chinese.","My sister is studying Chinese.","My mom is studying Chinese."],["Духтари ман чинӣ меомӯзад.","Писари ман чинӣ меомӯзад.","Хоҳари ман чинӣ меомӯзад.","Модари ман чинӣ меомӯзад."]],
+["我在听汉语歌。","Wǒ zài tīng Hànyǔgē.",1,["Я смотрю китайский фильм.","Я слушаю китайскую песню.","Я читаю китайскую книгу.","Я говорю по-китайски."],["I watch Chinese movie.","I listen to Chinese song.","I read Chinese book.","I speak Chinese."],["Филми чинӣ мебинам.","Суруди чинӣ гӯш мекунам.","Китоби чинӣ мехонам.","Чинӣ гап мезанам."]],
+["学汉语要多听、多说。","Xué Hànyǔ yào duō tīng, duō shuō.",2,["Меньше слушать, больше спать.","Больше писать, меньше читать.","Больше слушать и говорить.","Только смотреть телевизор."],["Listen less, sleep more.","Write more, read less.","Listen and speak more.","Only watch TV."],["Кам гӯш, бисёр хоб.","Бисёр навис, кам хон.","Бештар гӯш кун ва гап зан.","Танҳо ТВ тамошо кун."]],
+["我爱汉字。","Wǒ ài Hànzì.",3,["Я люблю Китай.","Я люблю китайскую еду.","Я люблю китайские песни.","Я люблю китайские иероглифы."],["I love China.","I love Chinese food.","I love Chinese songs.","I love Chinese characters."],["Ман Чинро дӯст медорам.","Ман таомҳои чиниро дӯст медорам.","Ман сурудҳои чиниро дӯст медорам.","Ман ҳарфҳои чиниро дӯст медорам."]]
+];
+
+const RAW_WORDS=`
+爱|ài|14|любить|to love|дӯст доштан
+八|bā|2|восемь|eight|ҳашт
+爸爸|bàba|5|папа|dad|папа
+吧|ba|8|частица предложения|particle|заррача
+白天|báitiān|10|день (светлое время)|daytime|рӯзона
+百|bǎi|9|сто|hundred|сад
+半|bàn|4|половина|half|ним
+包子|bāozi|8|баоцзы (паровые булочки)|steamed buns|боузӣ
+杯子|bēizi|14|чашка / стакан|cup|коса
+本|běn|15|счётное слово для книг|measure word (books)|ҳисобкунак барои китоб
+边|bian|7|сторона|side|тараф
+病|bìng|10|болеть / болезнь|illness|беморӣ
+不客气|bú kèqi|2|не за что|you're welcome|марҳамат
+不要|búyào|12|не надо / не нужно|don't|накун
+不|bù|3|не|not|не
+菜|cài|8|блюдо / овощи|dish / vegetable|хӯриш
+茶|chá|8|чай|tea|чой
+唱|chàng|14|петь|to sing|сурудан
+超市|chāoshì|9|супермаркет|supermarket|супермаркет
+车|chē|13|машина / транспорт|car|мошин
+吃|chī|4|есть|to eat|хӯрдан
+出租车|chūzūchē|11|такси|taxi|таксӣ
+穿|chuān|12|носить (одежду)|to wear|пӯшидан
+打电话|dǎ diànhuà|11|звонить по телефону|to make a phone call|занг задан
+大|dà|5|большой|big|калон
+大家|dàjiā|13|все|everyone|ҳама
+大学|dàxué|14|университет|university|донишгоҳ
+大学生|dàxuéshēng|6|студент университета|university student|донишҷӯи донишгоҳ
+到|dào|4|прибывать / до|to arrive|расидан
+的|de|2|притяжательная частица|possessive particle|заррачаи тааллуқ
+弟弟|dìdi|12|младший брат|younger brother|бародари хурдӣ
+第|dì|4|префикс порядкового числа|ordinal prefix|пешванди тартибӣ
+点|diǎn|2|час (время) / точка|o'clock|соат
+电话|diànhuà|14|телефон|telephone|телефон
+电脑|diànnǎo|14|компьютер|computer|компютер
+电视|diànshì|11|телевизор|TV|телевизор
+电影|diànyǐng|11|фильм|movie|филм
+电影院|diànyǐngyuàn|11|кинотеатр|cinema|кинотеатр
+店|diàn|14|магазин|shop|мағоза
+东西|dōngxi|9|вещи|things|чизҳо
+都|dōu|6|все / оба|all / both|ҳама
+读|dú|14|читать|to read|хондан
+读书|dúshū|14|читать книги / учиться|to read / study|китоб хондан
+对|duì|3,15|правильный / да|correct / yes|дуруст / бале
+对不起|duìbuqǐ|10|извините|sorry|бубахшед
+多|duō|5,10|много|many / much|бисёр
+多少|duōshao|2|сколько|how many|чанд
+儿子|érzi|5|сын|son|писар
+二|èr|2|два|two|ду
+饭|fàn|4|еда / приём пищи|meal|хӯрок
+饭店|fàndiàn|13|ресторан / гостиница|restaurant|тарабхона
+房间|fángjiān|2|комната|room|хона
+飞机|fēijī|13|самолёт|airplane|тайёра
+非常|fēicháng|12|очень / чрезвычайно|very|хеле
+分|fēn|4|минута|minute|дақиқа
+分钟|fēnzhōng|13|минута|minute|дақиқа
+高兴|gāoxìng|1|радостный|glad|хурсанд
+哥哥|gēge|5|старший брат|older brother|бародари калонӣ
+歌|gē|14|песня|song|суруд
+个|gè|5|счётное слово|measure word|ҳисобкунак
+给|gěi|14|давать|to give|додан
+工作|gōngzuò|7|работа / работать|work|кор
+公司|gōngsī|7|компания|company|ширкат
+狗|gǒu|7|собака|dog|саг
+贵|guì|9|дорогой|expensive|гарон
+国|guó|6|страна|country|кишвар
+还|hái|9|ещё / также|also / still|боз / ҳам
+孩子|háizi|5|ребёнок|child|кӯдак
+好|hǎo|1|хороший|good|хуб
+好吃|hǎochī|8|вкусный|delicious|бомазза
+好看|hǎokàn|14|красивый|good-looking|зебо
+好听|hǎotīng|15|приятный на слух|pleasant to hear|хушоҳанг
+好玩儿|hǎowánr|12|интересный / забавный|fun|шавқовар
+号|hào|2,3|число / номер|number / date|шумора
+喝|hē|8|пить|to drink|нӯшидан
+和|hé|5,14|и|and|ва
+很|hěn|1|очень|very|хеле
+后|hòu|12|после / сзади|after / behind|баъд
+回|huí|10|возвращаться|to return|баргаштан
+会|huì|11|уметь|can / to know how|тавонистан
+火车|huǒchē|13|поезд|train|қатор
+鸡蛋|jīdàn|8|яйцо|egg|тухм
+几|jǐ|3,15|сколько / несколько|how many / several|чанд
+家|jiā|4,13|семья / дом|family / home|хонавода / хона
+家人|jiārén|14|члены семьи|family members|аъзои хонавода
+见|jiàn|3|видеть / встречаться|to see|дидан
+件|jiàn|9|счётное слово для одежды|measure word (clothes)|ҳисобкунаки либос
+饺子|jiǎozi|8|цзяоцзы (пельмени)|dumplings|ҷиозӣ
+叫|jiào|1|зваться|to be called|ном доштан
+姐姐|jiějie|5|старшая сестра|older sister|хоҳари калонӣ
+今年|jīnnián|15|этот год|this year|имсол
+今天|jīntiān|3|сегодня|today|имрӯз
+九|jiǔ|2|девять|nine|нӯҳ
+觉得|juéde|10|чувствовать / считать|to feel / think|ҳис кардан
+开|kāi|13|открывать / водить|to open / drive|кушодан / рондан
+开车|kāichē|11|водить машину|to drive|мошин рондан
+看|kàn|10|смотреть / читать|to look / read|дидан
+看病|kànbìng|10|идти к врачу|to see a doctor|ба духтур рафтан
+看见|kànjiàn|7|увидеть|to see|дидан
+可以|kěyǐ|9,11|можно / мочь|can / may|мумкин / тавонистан
+课|kè|14|урок / занятие|class / lesson|дарс
+口|kǒu|5,15|рот / счётное слово семьи|mouth / measure word|даҳон
+块|kuài|9|юань (денежная единица)|yuan (currency)|юан
+来|lái|8|приходить|to come|омадан
+老师|lǎoshī|6|учитель|teacher|муаллим
+了|le|5|частица завершения|aspect particle|заррачаи замон
+冷|lěng|12|холодный|cold|хунук
+里|li|7|внутри|inside|дарун
+两|liǎng|4|два (перед счётным словом)|two|ду
+零/〇|líng|2|ноль|zero|сифр
+六|liù|2|шесть|six|шаш
+妈妈|māma|5|мама|mom|модар
+吗|ma|3|вопросительная частица|question particle|заррачаи савол
+买|mǎi|9|покупать|to buy|харидан
+卖|mài|15|продавать|to sell|фурӯхтан
+忙|máng|14,15|занятой|busy|банд
+猫|māo|7|кошка|cat|гурба
+没|méi|7|не (прошедшее)|not (did not)|не
+没关系|méi guānxi|13|ничего страшного|it doesn't matter|мушкил нест
+没事|méishì|12|ничего / всё хорошо|it's okay|мушкил нест
+没有|méiyǒu|5|не иметь|don't have|надорам
+妹妹|mèimei|5|младшая сестра|younger sister|хоҳари хурдӣ
+们|men|1|суффикс множественного числа|plural suffix|пасванди ҷамъ
+米饭|mǐfàn|8|рис (варёный)|cooked rice|биринҷ
+面包|miànbāo|8|хлеб|bread|нон
+面条儿|miàntiáor|8|лапша|noodles|лапша
+名字|míngzi|1|имя|name|ном
+明年|míngnián|12|следующий год|next year|соли оянда
+明天|míngtiān|3|завтра|tomorrow|фардо
+哪|nǎ|6|какой|which|кадом
+哪个|nǎge|9|который|which one|кадоме
+哪里|nǎlǐ|7|где|where|куҷо
+哪儿|nǎr|7|где|where|куҷо
+哪些|nǎxiē|10|какие|which ones|кадомҳо
+那|nà|9|тот|that|он
+那边|nàbian|15|там|over there|он тараф
+那个|nàge|14|тот|that one|он
+那里|nàlǐ|7|там|there|он ҷо
+那儿|nàr|11|там|there|он ҷо
+那些|nàxiē|9|те|those|онҳо
+男|nán|6|мужской|male|мард
+男朋友|nánpéngyou|13|парень (бойфренд)|boyfriend|дӯстписар
+呢|ne|1|частица (а ты?)|particle|заррача
+能|néng|10|мочь|can|тавонистан
+你|nǐ|1|ты|you|ту
+你好|nǐ hǎo|1|привет|hello|салом
+你们|nǐmen|1|вы|you (plural)|шумо
+年|nián|3,15|год|year|сол
+您|nín|1|Вы (вежл.)|you (polite)|шумо (эҳтиромона)
+牛奶|niúnǎi|8|молоко|milk|шир
+女|nǚ|6|женский|female|зан
+女儿|nǚ'ér|5|дочь|daughter|духтар
+女朋友|nǚpéngyou|12|девушка|girlfriend|дӯстдухтар
+女士|nǚshì|15|госпожа|madam|хонум
+朋友|péngyou|6|друг|friend|дӯст
+便宜|piányi|9|дешёвый|cheap|арзон
+漂亮|piàoliang|12|красивый|beautiful|зебо
+苹果|píngguǒ|9|яблоко|apple|себ
+七|qī|2|семь|seven|ҳафт
+起床|qǐchuáng|12|вставать с постели|to get up|аз хоб хестан
+千|qiān|15|тысяча|thousand|ҳазор
+前|qián|11|перед / назад|front / ago|пеш
+钱|qián|9|деньги|money|пул
+请|qǐng|11|пожалуйста / просить|please|лутфан
+请问|qǐngwèn|2|скажите пожалуйста|excuse me|бубахшед
+去|qù|3|идти / ехать|to go|рафтан
+去年|qùnián|12|прошлый год|last year|соли гузашта
+热|rè|10|жаркий|hot|гарм
+人|rén|5|человек|person|одам
+认识|rènshi|1|знать|to know|шинохтан
+日|rì|3|день / число|day|рӯз
+三|sān|2|три|three|се
+商店|shāngdiàn|13|магазин|shop|мағоза
+上|shàng|14|вверх / предыдущий|up / previous|боло
+上班|shàngbān|4|идти на работу|to go to work|ба кор рафтан
+上课|shàngkè|4|начинать занятия|to have class|дарс хондан
+上午|shàngwǔ|4|первая половина дня|morning|пеш аз нисфирӯзӣ
+上学|shàngxué|13|ходить в школу|to go to school|ба мактаб рафтан
+上(方位)|shang|7|на (поверхности)|on|рӯи
+少|shǎo|13|мало|few|кам
+谁|shéi|6|кто|who|кӣ
+什么|shénme|1|что|what|чӣ
+生病|shēngbìng|10|заболеть|to fall ill|бемор шудан
+十|shí|2|десять|ten|даҳ
+时候|shíhou|11|время / когда|time / when|вақт
+时间|shíjiān|14|время|time|вақт
+事|shì|11|дело|matter|кор
+是|shì|2|быть|to be|будан
+手机|shǒujī|2|мобильный телефон|mobile phone|телефони мобилӣ
+书|shū|13|книга|book|китоб
+书店|shūdiàn|13|книжный магазин|bookstore|китобфурӯшӣ
+水|shuǐ|8|вода|water|об
+水果|shuǐguǒ|9|фрукты|fruit|мева
+睡|shuì|15|спать|to sleep|хобидан
+睡觉|shuìjiào|13|спать|to sleep|хоб кардан
+说|shuō|10|говорить|to speak|гуфтан
+说话|shuōhuà|15|разговаривать|to talk|гап задан
+四|sì|2|четыре|four|чор
+岁|suì|5|лет (о возрасте)|years old|сола
+他|tā|2|он|he|вай (мард)
+他们|tāmen|15|они|they|онҳо
+它|tā|11|оно (неодуш.)|it|он (ғайриҷон)
+它们|tāmen|14|они (неодуш.)|they (things)|онҳо (ғайриҷон)
+她|tā|5|она|she|вай (зан)
+她们|tāmen|13|они (женщины)|they (female)|онҳо (занҳо)
+太|tài|8|слишком|too|хеле
+天|tiān|12|день / небо|day / sky|рӯз / осмон
+天气|tiānqì|12|погода|weather|обу ҳаво
+听|tīng|11|слушать|to listen|гӯш кардан
+听见|tīngjiàn|11|услышать|to hear|шунидан
+同学|tóngxué|6|одноклассник|classmate|ҳамкурс
+外|wài|7|снаружи|outside|берун
+外边|wàibian|7|снаружи|outside|берун
+玩|wán|12|играть / гулять|to play|бозӣ кардан
+晚|wǎn|13|поздний / вечер|late|дер
+晚饭|wǎnfàn|7|ужин|dinner|шом
+晚上|wǎnshang|4|вечер|evening|бегоҳ
+喂|wèi|11|алло|hello (phone)|алло
+问|wèn|11|спрашивать|to ask|пурсидан
+问题|wèntí|10|вопрос / проблема|question / problem|савол / мушкил
+我|wǒ|1|я|I / me|ман
+我们|wǒmen|6|мы|we|мо
+五|wǔ|2|пять|five|панҷ
+午饭|wǔfàn|8|обед|lunch|хӯроки нисфирӯзӣ
+喜欢|xǐhuan|9|нравиться|to like|дӯст доштан
+下|xià|7,11,12|под / следующий|under / next|зер / оянда
+下班|xiàbān|4|заканчивать работу|to finish work|аз кор баргаштан
+下课|xiàkè|4|заканчивать занятия|to finish class|дарс тамом шудан
+下午|xiàwǔ|4|вторая половина дня|afternoon|баъд аз нисфирӯзӣ
+下雨|xià yǔ|12|идёт дождь|to rain|борон боридан
+先生|xiānsheng|13|господин|Mr. / sir|ҷаноб
+现在|xiànzài|4|сейчас|now|ҳозир
+想|xiǎng|8|хотеть|to want|хостан
+小|xiǎo|7,13|маленький|small|хурд
+小朋友|xiǎopéngyǒu|14|малыш|child|кӯдакҷон
+小时|xiǎoshí|13|час|hour|соат
+小学|xiǎoxué|14|начальная школа|primary school|мактаби ибтидоӣ
+小学生|xiǎoxuéshēng|6|ученик начальной школы|primary student|тахсилкунандаи ибтидоӣ
+些|xiē|10|немного|some|каме
+写|xiě|15|писать|to write|навиштан
+谢谢|xièxie|2|спасибо|thank you|ташаккур
+新|xīn|14|новый|new|нав
+星期|xīngqī|3|неделя|week|ҳафта
+星期日|xīngqīrì|3|воскресенье|Sunday|якшанбе
+星期天|xīngqītiān|13|воскресенье|Sunday|якшанбе
+休息|xiūxi|10|отдыхать|to rest|истироҳат кардан
+学|xué|15|учиться|to study|омӯхтан
+学生|xuésheng|6|ученик / студент|student|донишҷӯ
+学习|xuéxí|6|учиться|to study|таҳсил кардан
+学校|xuéxiào|3|школа|school|мактаб
+雪|xuě|12|снег|snow|барф
+要|yào|9|хотеть / нужно|want / need|хостан / лозим
+也|yě|1|тоже|also|низ
+一|yī|2|один|one|як
+衣服|yīfu|9|одежда|clothes|либос
+医生|yīshēng|7|врач|doctor|духтур
+医院|yīyuàn|7|больница|hospital|беморхона
+一半|yíbàn|15|половина|half|нисф
+一下|yíxià|11|немного / разок|a bit|каме
+椅子|yǐzi|7|стул|chair|курсӣ
+一点儿|yìdiǎnr|9|немного|a little|каме
+一些|yìxiē|9|немного / несколько|some|каме
+有|yǒu|5|иметь|to have|доштан
+有的|yǒude|13|некоторые|some|баъзе
+有点儿|yǒudiǎnr|9|немного (слегка)|a bit|каме
+有些|yǒuxiē|14|некоторые|some|баъзе
+雨|yǔ|12|дождь|rain|борон
+元|yuán|9|юань|yuan|юан
+月|yuè|3|месяц / луна|month|моҳ
+再|zài|15|снова|again|боз
+再见|zàijiàn|1|до свидания|goodbye|хайр
+在|zài|7,15|в / находиться|at / in|дар
+早|zǎo|15|рано / ранний|early|барвақт
+早饭|zǎofàn|8|завтрак|breakfast|наҳорӣ
+早上|zǎoshang|12|утро|morning|субҳ
+怎么|zěnme|10|как|how|чӣ тавр
+怎么样|zěnmeyàng|10|как (насчёт)|how about|чӣ хел
+找|zhǎo|11|искать|to look for|ҷустуҷӯ кардан
+这|zhè|9|этот|this|ин
+这边|zhèbiān|15|здесь / тут|here / this side|ин тараф
+这个|zhège|6|этот|this one|ин
+这里|zhèlǐ|10|здесь|here|ин ҷо
+这儿|zhèr|11|здесь|here|ин ҷо
+这些|zhèxiē|9|эти|these|инҳо
+真|zhēn|12|действительно|really|воқеан
+正在|zhèngzài|15|как раз (делает)|in the process of|ҳоло дар ҳоли
+只|zhī|14|счётное слово|measure word|ҳисобкунак
+知道|zhīdào|10|знать|to know|донистан
+中午|zhōngwǔ|4|полдень|noon|нисфирӯзӣ
+中学|zhōngxué|13|средняя школа|middle school|мактаби миёна
+中学生|zhōngxuéshēng|6|ученик средней школы|middle school student|тахсилкунандаи миёна
+住|zhù|12|жить|to live|зиндагӣ кардан
+桌子|zhuōzi|7|стол|table|миз
+字|zì|15|иероглиф / слово|character|ҳарф
+昨天|zuótiān|3|вчера|yesterday|дируз
+坐|zuò|11|сидеть / ехать|to sit / ride|нишастан / рафтан
+做|zuò|7|делать|to do|кардан
+做饭|zuò fàn|8|готовить еду|to cook|хӯрок пухтан
+北京|Běijīng|12|Пекин|Beijing|Пекин
+第一中学|Dì-yī Zhōngxué|13|Первая средняя школа|No. 1 Middle School|Мактаби миёнаи якум
+汉语|Hànyǔ|15|китайский язык|Chinese language|забони чинӣ
+汉字|Hànzì|15|китайские иероглифы|Chinese characters|ҳарфҳои чинӣ
+李多多|Lǐ Duōduo|15|Ли Дуодо (имя)|Li Duoduo (name)|Ли Дуоduо (ном)
+李明|Lǐ Míng|2|Ли Мин (имя)|Li Ming (name)|Ли Мин (ном)
+李天明|Lǐ Tiānmíng|1|Ли Тяньмин (имя)|Li Tianming (name)|Ли Тяньмин (ном)
+上海|Shànghǎi|12|Шанхай|Shanghai|Шанхай
+泰国|Tàiguó|6|Таиланд|Thailand|Таиланд
+王小雨|Wáng Xiǎoyǔ|1|Ван Сяоюй (имя)|Wang Xiaoyu (name)|Ван Сяоюй (ном)
+王小月|Wáng Xiǎoyuè|1|Ван Сяоюэ (имя)|Wang Xiaoyue (name)|Ван Сяоюэ (ном)
+中国|Zhōngguó|6|Китай|China|Чин
+中文|Zhōngwén|6|китайский язык|Chinese|забони чинӣ
+`.trim().split('\n').map(l=>l.split('|'));
+
+let lang='tj',showPy=true,curL=1,curD=0;
+let done=JSON.parse(localStorage.getItem('hsk1_done')||'[]');
+let quiz={n:1,q:0,sc:0,ans:false,qz:[]};
+let listenState={mode:'general',n:1,q:0,sc:0,ans:false,items:[]};
+
+function getT(a){return a[lang==='tj'?2:lang==='ru'?0:1]}
+function speak(t){
+if(!('speechSynthesis' in window))return;
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.85;speechSynthesis.speak(u);
+}
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((m,n)=>m[0]-n[0]).map(x=>x[1])}
+function show(id){
+['langScreen','homeScreen','lessonsScreen','lessonScreen','quizScreen','dictScreen','studyScreen'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+const b=document.getElementById('langSwitchBtn');
+if(id==='langScreen')b.classList.add('hidden');else{b.classList.remove('hidden');b.innerText='🌐 '+lang.toUpperCase()}
+window.scrollTo(0,0);
+}
+function selectLang(l){lang=l;updateUI();goHome()}
+function openLangScreen(){show('langScreen')}
+
+function updateUI(){
+const t=ui[lang];
+document.getElementById('langWelcome').innerText=t.langWelcome;
+document.getElementById('langSub').innerText=t.langSub;
+document.getElementById('appTitle').innerText=t.appTitle;
+document.getElementById('greetingText').innerText=t.greeting;
+document.getElementById('progressLabel').innerText=t.progressLabel;
+document.getElementById('qLessons').innerText=t.qLessons;
+document.getElementById('qDict').innerText=t.qDict;
+document.getElementById('qStudy').innerText=t.qStudy;
+document.getElementById('lessonAudioTitle').innerText=t.lessonAudioTitle;
+document.getElementById('lessonAudioSub').innerText=t.lessonAudioSub;
+document.getElementById('listenHomeTitle').innerText=t.listenTitle;
+document.getElementById('listenHomeSub').innerText=t.listenSub;
+document.getElementById('listenHomeGo').innerText=t.listenGo;
+document.getElementById('lessonsHeader').innerText=t.lessonsHeader;
+document.getElementById('lessonsBack').innerText=t.backHome;
+document.getElementById('lessonBack').innerText=t.backLessons;
+document.getElementById('quizBack').innerText=t.backLesson;
+document.getElementById('dictBack').innerText=t.backHome;
+document.getElementById('studyBack').innerText=t.backHome;
+document.getElementById('dictHeader').innerText=t.dictHeader;
+document.getElementById('searchInput').placeholder=t.searchPlaceholder;
+document.getElementById('pyLabel1').innerText=t.pyToggle;
+document.getElementById('pyLabel2').innerText=t.pyToggle;
+document.getElementById('startTestBtn').innerText=t.startTest;
+document.getElementById('studyDesc').innerText=t.studyDesc;
+document.getElementById('servicesTitle').innerText=t.servicesTitle;
+document.getElementById('servicesList').innerHTML=`
+<div class="svc-item"><div class="svc-ico">🎓</div><div class="svc-txt">${t.s1}</div></div>
+<div class="svc-item"><div class="svc-ico">🏆</div><div class="svc-txt">${t.s2}</div></div>
+<div class="svc-item"><div class="svc-ico">📖</div><div class="svc-txt">${t.s3}</div></div>
+<div class="svc-item"><div class="svc-ico">🤝</div><div class="svc-txt">${t.s4}</div></div>`;
+document.getElementById('contactsTitle').innerText=t.contactsTitle;
+document.getElementById('lblPhone').innerText=t.lblPhone;
+document.getElementById('tgBtnText').innerText=t.tgText;
+document.getElementById('pySw1').classList.toggle('on',showPy);
+document.getElementById('pySw2').classList.toggle('on',showPy);
+const g=document.getElementById('lessonAudioGrid');g.innerHTML='';
+for(let i=1;i<=15;i++){const b=document.createElement('div');b.className='alb';b.innerHTML=`${i}<span>10 Q</span>`;b.onclick=()=>startLessonAudioTest(i);g.appendChild(b)}
+updProg();
+}
+function togglePinyin(){showPy=!showPy;updateUI();if(!document.getElementById('lessonScreen').classList.contains('hidden'))renderLesson()}
+function updProg(){const pct=Math.round((done.length/15)*100);document.getElementById('progressPct').innerText=pct+'%';document.getElementById('progressFill').style.width=pct+'%';document.getElementById('completedText').innerHTML=`${ui[lang].completedText} <b>${done.length} / 15</b>`}
+function goHome(){updateUI();show('homeScreen')}
+function openLessons(){show('lessonsScreen');const l=document.getElementById('lessonsList');l.innerHTML='';for(let i=1;i<=15;i++)l.appendChild(makeCard(i))}
+function openStudy(){updateUI();show('studyScreen')}
+function makeCard(n){
+const d=D[n],isD=done.includes(n);
+const c=document.createElement('div');c.className='lc';
+const icon=isD?'✓':n;
+const status=isD?ui[lang].done:ui[lang].notStarted;
+const cls=isD?'sd':'sn';
+c.innerHTML=`<div class="ll"><div class="lib ${isD?'dn':''}">${icon}</div><div><div class="lit">${d.i} ${ui[lang].lesson} ${n}: ${getT(d.t)}</div><div class="lis"><span class="sbd ${cls}">${status}</span> · ${d.d.length} 💬</div></div></div><button class="lgo">${ui[lang].open} →</button>`;
+c.onclick=()=>openLesson(n);return c;
+}
+function openLesson(n){curL=n;curD=0;show('lessonScreen');document.getElementById('lessonHeader').innerText=`${ui[lang].lesson} ${n}: ${getT(D[n].t)}`;renderTabs();renderLesson()}
+function renderTabs(){
+const t=ui[lang],data=D[curL],tabs=document.getElementById('dialogueTabs');tabs.innerHTML='';
+data.d.forEach((b,i)=>{const tt=getT(b.t).toLowerCase();const isText=tt.includes('text')||tt.includes('текст')||tt.includes('матн');
+const btn=document.createElement('button');btn.className='dtb'+(i===curD?' act':'');btn.innerText=isText?t.textBlock:`${t.dialogue} ${i+1}`;btn.onclick=()=>{curD=i;renderTabs();renderLesson()};tabs.appendChild(btn)});
+}
+function renderRuby(s){let h='<div class="rl">';L(s).forEach(([py,hz])=>{const isP=/^[！？。，、…（）]+$/.test(hz);h+=`<span class="sg">${showPy&&!isP?`<span class="py">${py}</span>`:''}<span class="hz">${hz}</span></span>`});return h+'</div>'}
+function renderLesson(){
+const b=D[curL].d[curD],trIdx=lang==='tj'?4:lang==='ru'?2:3;
+let h=`<div class="db"><div class="dbt">${getT(b.t)}</div>`;
+b.l.forEach(line=>{const hanzi=L(line[1]).map(x=>x[1]).join('');
+h+=`<div class="ln"><div class="wh"><span>${line[0]}:</span><button class="sbk" onclick="speak('${hanzi}')">🔊</button></div>${renderRuby(line[1])}<div class="tl">${line[trIdx]}</div></div>`});
+document.getElementById('lessonContent').innerHTML=h+'</div>';
+}
+
+function getQuiz(n){
+const trIdx=lang==='tj'?4:lang==='ru'?2:3;
+const lines=D[n].d.flatMap(b=>b.l);
+const allLines=Object.values(D).flatMap(d=>d.d.flatMap(b=>b.l));
+const selected=shuffle(lines.slice()).slice(0,6);
+return selected.map(l=>{
+const correct=l[trIdx];
+const pool=allLines.map(x=>x[trIdx]).filter(x=>x!==correct);
+const wrong=shuffle([...new Set(pool)]).slice(0,3);
+const opts=shuffle([correct,...wrong]);
+const hanzi=L(l[1]).map(x=>x[1]).join('');
+const pinyin=L(l[1]).map(x=>x[0]).join(' ');
+return {hanzi,pinyin,correct:opts.indexOf(correct),opts};
+});
+}
+
+function startTest(){
+quiz={n:curL,q:0,sc:0,ans:false,qz:getQuiz(curL)};
+show('quizScreen');document.getElementById('quizBack').onclick=backToLesson;renderQ();
+}
+function renderQ(){
+const t=ui[lang],q=quiz.qz[quiz.q];
+document.getElementById('quizContent').innerHTML=`<div class="st">${t.testTitle} — ${t.lesson} ${quiz.n}</div><div style="color:var(--sb);font-size:12px;margin-bottom:8px">${t.question} ${quiz.q+1} ${t.of} ${quiz.qz.length}</div><div class="qq"><div class="qqh">${q.hanzi}</div>${showPy?`<div class="qqp">${q.pinyin}</div>`:''}<div style="margin-top:8px"><button class="sbk" onclick="speak('${q.hanzi}')">${t.listen}</button></div></div><div id="quizOpts"></div>`;
+const box=document.getElementById('quizOpts');quiz.ans=false;
+q.opts.forEach((o,i)=>{const b=document.createElement('div');b.className='qo';b.innerText=o;b.onclick=()=>ansQ(i,b);box.appendChild(b)});
+}
+function ansQ(i,el){
+if(quiz.ans)return;quiz.ans=true;
+const q=quiz.qz[quiz.q],corr=q.correct;
+document.querySelectorAll('#quizOpts .qo').forEach((x,k)=>{if(k===corr)x.classList.add('cr')});
+if(i===corr)quiz.sc++;else el.classList.add('wr');
+const last=quiz.q===quiz.qz.length-1;
+const nb=document.createElement('button');nb.className='mb';nb.innerText=last?ui[lang].finish:ui[lang].next;
+nb.onclick=()=>{if(last)finishQ();else{quiz.q++;renderQ()}};
+document.getElementById('quizOpts').appendChild(nb);
+}
+function finishQ(){
+const t=ui[lang],tot=quiz.qz.length,pct=Math.round((quiz.sc/tot)*100);
+if(pct>=70&&!done.includes(quiz.n)){done.push(quiz.n);localStorage.setItem('hsk1_done',JSON.stringify(done))}
+const ok=pct>=70;
+document.getElementById('quizContent').innerHTML=`<div class="qr"><div style="font-size:14px;color:var(--sb)">${t.scoreLabel}</div><div class="qrs">${pct}%</div><div style="font-size:15px;font-weight:700;color:${ok?'#4ADE80':'#FCA5A5'}">${ok?t.passed:t.tryAgain}</div><div style="color:var(--sb);font-size:13px;margin-top:6px">${quiz.sc} / ${tot}</div><button class="mb" onclick="openLessons()">${t.backLessons}</button><button class="mb" style="background:var(--cd);border:1px solid var(--bd)" onclick="openLesson(${quiz.n})">${t.backLesson}</button></div>`;
+updProg();
+}
+function backToLesson(){openLesson(curL)}
+
+function openDictionary(){show('dictScreen');document.getElementById('searchInput').value='';renderDictionary()}
+function renderDictionary(){
+const q=document.getElementById('searchInput').value.trim().toLowerCase(),col=lang==='tj'?5:lang==='ru'?3:4;
+const box=document.getElementById('dictList');box.innerHTML='';
+RAW_WORDS.filter(w=>!q||w[0].includes(q)||w[1].toLowerCase().includes(q)||(w[col]||'').toLowerCase().includes(q)).forEach(w=>{
+const it=document.createElement('div');it.className='wi';
+it.innerHTML=`<div class="wr"><span class="py">${w[1]}</span><span class="hz">${w[0]}</span></div><div class="wm"><div class="wt">${w[col]}</div><div class="wl">${ui[lang].lessonNum} ${w[2]}</div></div><button class="sbk" onclick="speak('${w[0]}')">🔊</button>`;
+box.appendChild(it);
+});
+}
+
+function startLessonAudioTest(n){
+const list=LESSON_AUDIO[n],pool=Object.values(LESSON_AUDIO).flat();
+const items=list.map(correct=>{const wrong=shuffle(pool.filter(x=>x!==correct)).slice(0,3);const opts=shuffle([correct,...wrong]);return{correct,opts}});
+listenState={mode:'lesson',n,q:0,sc:0,ans:false,items};show('quizScreen');document.getElementById('quizBack').onclick=goHome;renderLessonAudioQ();
+}
+function renderLessonAudioQ(){
+const t=ui[lang],item=listenState.items[listenState.q];
+document.getElementById('quizContent').innerHTML=`<div class="st">${t.listeningTitle} — ${t.lessonNum} ${listenState.n}</div><div style="color:var(--sb);font-size:12px;margin-bottom:8px">${t.question} ${listenState.q+1} ${t.of} 10 · ${t.listeningSub}</div><div class="qq"><div style="font-size:38px;margin-bottom:6px">🎧</div><button class="sbk" style="font-size:15px;padding:10px 18px;border-radius:12px;margin:6px 0" onclick="speak('${item.correct}')">${t.replay}</button></div><div id="listenOpts"></div>`;
+const box=document.getElementById('listenOpts');listenState.ans=false;
+item.opts.forEach((o,i)=>{const b=document.createElement('div');b.className='qo';b.innerText=o;b.onclick=()=>ansLessonAudio(i,b);box.appendChild(b)});
+setTimeout(()=>speak(item.correct),250);
+}
+function ansLessonAudio(i,el){
+if(listenState.ans)return;listenState.ans=true;
+const item=listenState.items[listenState.q],corr=item.opts.indexOf(item.correct);
+document.querySelectorAll('#listenOpts .qo').forEach((x,k)=>{if(k===corr)x.classList.add('cr')});
+if(i===corr)listenState.sc++;else el.classList.add('wr');
+const last=listenState.q===listenState.items.length-1;
+const nb=document.createElement('button');nb.className='mb';nb.innerText=last?ui[lang].finish:ui[lang].next;
+nb.onclick=()=>{if(last)finishLessonAudio();else{listenState.q++;renderLessonAudioQ()}};
+document.getElementById('listenOpts').appendChild(nb);
+}
+function finishLessonAudio(){
+const t=ui[lang],tot=listenState.items.length,pct=Math.round((listenState.sc/tot)*100),ok=pct>=60;
+document.getElementById('quizContent').innerHTML=`<div class="qr"><div style="font-size:14px;color:var(--sb)">${t.scoreLabel} (${t.lessonNum} ${listenState.n})</div><div class="qrs">${pct}%</div><div style="font-size:15px;font-weight:700;color:${ok?'#4ADE80':'#FCA5A5'}">${ok?t.passed:t.tryAgain}</div><div style="color:var(--sb);font-size:13px;margin-top:6px">${listenState.sc} / ${tot}</div><button class="mb" onclick="goHome()">${t.backHome}</button></div>`;
+}
+
+function startListeningTest(){listenState={mode:'general',q:0,sc:0,ans:false};show('quizScreen');document.getElementById('quizBack').onclick=goHome;renderListenQ()}
+function renderListenQ(){
+const t=ui[lang],item=LISTEN_Q[listenState.q],optIdx=lang==='tj'?5:lang==='ru'?3:4,opts=item[optIdx];
+document.getElementById('quizContent').innerHTML=`<div class="st">${t.listeningTitle}</div><div style="color:var(--sb);font-size:12px;margin-bottom:8px">${t.question} ${listenState.q+1} ${t.of} 50 · ${t.listeningSub}</div><div class="qq"><div style="font-size:40px;margin-bottom:6px">🎧</div><button class="sbk" style="font-size:15px;padding:10px 18px;border-radius:12px;margin:6px 0" onclick="speak('${item[0]}')">${t.replay}</button>${showPy?`<div class="qqp" style="margin-top:8px">${item[1]}</div>`:''}</div><div id="listenOpts"></div>`;
+const box=document.getElementById('listenOpts');listenState.ans=false;
+opts.forEach((o,i)=>{const b=document.createElement('div');b.className='qo';b.innerText=o;b.onclick=()=>ansListen(i,b);box.appendChild(b)});
+setTimeout(()=>speak(item[0]),250);
+}
+function ansListen(i,el){
+if(listenState.ans)return;listenState.ans=true;
+const item=LISTEN_Q[listenState.q],corr=item[2];
+document.querySelectorAll('#listenOpts .qo').forEach((x,k)=>{if(k===corr)x.classList.add('cr')});
+if(i===corr)listenState.sc++;else el.classList.add('wr');
+const last=listenState.q===LISTEN_Q.length-1;
+const nb=document.createElement('button');nb.className='mb';nb.innerText=last?ui[lang].finish:ui[lang].next;
+nb.onclick=()=>{if(last)finishListen();else{listenState.q++;renderListenQ()}};
+document.getElementById('listenOpts').appendChild(nb);
+}
+function finishListen(){
+const t=ui[lang],tot=LISTEN_Q.length,pct=Math.round((listenState.sc/tot)*100),ok=pct>=60;
+document.getElementById('quizContent').innerHTML=`<div class="qr"><div style="font-size:14px;color:var(--sb)">${t.scoreLabel}</div><div class="qrs">${pct}%</div><div style="font-size:15px;font-weight:700;color:${ok?'#4ADE80':'#FCA5A5'}">${ok?t.passed:t.tryAgain}</div><div style="color:var(--sb);font-size:13px;margin-top:6px">${listenState.sc} / ${tot}</div><button class="mb" onclick="goHome()">${t.backHome}</button></div>`;
+}
+
+updateUI();
+openLangScreen();
+</script>
+</body>
+</html>

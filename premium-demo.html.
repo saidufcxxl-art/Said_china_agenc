@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Said China Agency — Premium</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(150deg, #35101b, #09090f 60%);
+  color: white;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  color: #ffd18a;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1 { font-size: 30px; }
+p { color: #d2cbd4; line-height: 1.5; }
+
+.card {
+  background: #211b26;
+  border: 1px solid #693b4a;
+  border-radius: 18px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+button {
+  background: #332532;
+  color: white;
+  border: 1px solid #794858;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.premium {
+  background: #bd2039;
+  font-weight: bold;
+}
+
+.lesson {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gold { color: #ffd18a; }
+
+dialog {
+  background: #211b26;
+  color: white;
+  border: 1px solid #a45c70;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 400px;
+  padding: 22px;
+}
+
+dialog::backdrop { background: #000b; }
+</style>
+</head>
+
+<body>
+<main>
+  <header>SC AGENCY · HSK</header>
+
+  <h1>Китайский язык</h1>
+  <p>Курс HSK 1</p>
+
+  <div class="card">
+    <h2 class="gold">⭐ Premium</h2>
+    <p>Первые 3 урока бесплатно.
+    Остальные уроки — Premium.</p>
+    <button class="premium" onclick="plans()">
+      Открыть Premium
+    </button>
+  </div>
+
+  <h2>Уроки</h2>
+  <div id="lessons"></div>
+
+  <p>Демонстрационная версия.
+  Оплата пока не подключена.</p>
+</main>
+
+<dialog id="modal">
+  <div id="content"></div>
+  <button onclick="document.getElementById('modal').close()">
+    Закрыть
+  </button>
+</dialog>
+
+<script>
+const lessons = document.getElementById("lessons");
+const modal = document.getElementById("modal");
+const content = document.getElementById("content");
+
+const words = [
+  ["你好", "nǐ hǎo", "Привет"],
+  ["谢谢", "xiè xie", "Спасибо"],
+  ["再见", "zài jiàn", "До свидания"]
+];
+
+function show(html) {
+  content.innerHTML = html;
+  if (!modal.open) modal.showModal();
+}
+
+function plans() {
+  show(`
+    <h2 class="gold">⭐ Premium</h2>
+    <p>Полный доступ к курсу HSK 1.</p>
+    <p>15 уроков, словарь и аудиотесты.</p>
+    <p>Оплата пока не подключена.</p>
+  `);
+}
+
+function openLesson(n) {
+  if (n > 3) {
+    plans();
+    return;
+  }
+
+  const w = words[n - 1];
+  show(`
+    <h2>Урок ${n}</h2>
+    <h1>${w[0]}</h1>
+    <p>${w[1]}</p>
+    <p>${w[2]}</p>
+  `);
+}
+
+for (let n = 1; n <= 15; n++) {
+  const card = document.createElement("div");
+  card.className = "card lesson";
+
+  card.innerHTML = `
+    <div>
+      <b>Урок ${n}</b><br>
+      <small class="gold">
+        ${n <= 3 ? "Бесплатно" : "Premium"}
+      </small>
+    </div>
+    <button onclick="openLesson(${n})">
+      ${n <= 3 ? "Открыть →" : "🔒 Доступ"}
+    </button>
+  `;
+
+  lessons.appendChild(card);
+}
+</script>
+</body>
+</html>
